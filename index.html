@@ -51,6 +51,9 @@ body.eink #hint{background:#fff;color:#000;border-color:#000;outline-color:#000;
 /* knobs and anything pressed: no selection, no tap flash, no drag ghost */
 .knob,.knob *,#book,#book *,#dial,#dial *,#opPlate,#opPlate *{cursor:pointer;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;touch-action:none}
 .knob:focus{outline:none}.knob:focus-visible .collar{stroke:#ffe7a6;stroke-width:2}
+/* no box ever round the ledger, pen and blotter: Chrome would draw its focus ring once they're clicked. A keyboard user sees the set brighten a touch instead */
+#book,#book:focus,#book:focus-visible{outline:none}
+#book:focus-visible{filter:brightness(1.18)}
 .rotor{transform-box:view-box}
 #pwr .rotor{transition:transform .35s cubic-bezier(.3,1.4,.5,1)}
 .slat{transform-box:fill-box;transform-origin:center;transition:transform .45s ease}
