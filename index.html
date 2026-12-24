@@ -741,25 +741,37 @@ function placeGlow(){
    (a dome bows them outward from its centre, a bottle or tumbler curves them round its body) and clipped to its shape.
    The wall's beams get a mask with those shapes, and the clock's and disc's shadows, cut out */
 const BEAM = {a: 168 * Math.PI / 180, period: 64, from: 36};
+/* the light comes in along the beams, so a thing standing off the wall throws its shadow along its own beam, down and to the left */
+const SHADE = k => [-k * Math.cos(12 * Math.PI / 180), k * Math.sin(12 * Math.PI / 180)];
+const CIGAR_AT = [1145, 418.6];   /* the beams are set so one falls squarely across the cigar */
 const GLASS = [
  {id: 'clock', dome: true, cx: 1290, cy: 190, r: 82, s: -28, b: .26, cut: 94, shadow: 104},
  {id: 'disc', dome: true, cx: 800, cy: 84, r: 84.5, s: -24, b: .22, cut: 84.5, shadow: 84.5, rides: true},
  {id: 'prog', dome: true, cx: 1254, cy: 640, r: 120, s: -14, b: .3, cut: 120},
  {id: 'dial', dome: true, cx: 346, cy: 640, r: 120, s: -14, b: .3, cut: 120},
- {id: 'ash', dome: true, cx: 1190, cy: 424, r: 56, b: .3, centre: true, gain: 2, clip: '<path d="M1136 418 A54 30 0 0 0 1244 418 Z"/><ellipse cx="1190" cy="418" rx="54" ry="8"/>', cast: [-18, 6]},
- {id: 'dec', clip: 'M1302 444 L1300 398 Q1300 382 1312 376 L1328 370 L1328 360 L1340 360 L1340 370 L1356 376 Q1368 382 1368 398 L1366 444 Z', x0: 1298, x1: 1370, y0: 356, y1: 446, centre: true, bow: 12, cast: [-18, 6]},
- {id: 'tum', clip: 'M1390 412 L1426 412 L1423 444 L1393 444 Z', x0: 1388, x1: 1428, y0: 410, y1: 446, centre: true, bow: 6, cast: [-12, 5]}
+ {id: 'ash', dome: true, cx: 1190, cy: 424, r: 56, b: .3, gain: 2, clip: '<path d="M1136 418 A54 30 0 0 0 1244 418 Z"/><ellipse cx="1190" cy="418" rx="54" ry="8"/>', cast: SHADE(18)},
+ {id: 'dec', clip: 'M1302 444 L1300 398 Q1300 382 1312 376 L1328 370 L1328 360 L1340 360 L1340 370 L1356 376 Q1368 382 1368 398 L1366 444 Z', x0: 1298, x1: 1370, y0: 356, y1: 446, bow: 12, cast: SHADE(18)},
+ {id: 'tum', clip: 'M1390 412 L1426 412 L1423 444 L1393 444 Z', x0: 1388, x1: 1428, y0: 410, y1: 446, bow: 6, cast: SHADE(12)}
 ];
 /* things that aren't glass but still stand in the light: the cigar casts its shadow with the ashtray's, and the fountain pen
    with its brass tray and onyx stand casts a small one of its own (the ledger and the blotter cast none) */
-const CASTERS = [{d: 'M1094 413.5 H1196 V424 H1094 Z', cast: [-18, 6]},
+const CASTERS = [{d: 'M1094 413.5 H1196 V424 H1094 Z', cast: SHADE(18)},
  {d: 'M470 415 H616 V425 H470 Z M510 413 H602 V430 H510 Z M548 428 H564 V434 H548 Z M514 434 H598 V440 H514 Z M502 440 H610 V448 H502 Z', cast: [-12, 5]}];
 function glassAt(g){ return g.rides ? {cx: g.cx, cy: g.cy + headDy} : {cx: g.cx, cy: g.cy}; }
 function beamFrame(){
  const {ox, oy, sc, x0, y0} = STG, W = innerWidth, H = innerHeight, dx = Math.sin(BEAM.a), dy = -Math.cos(BEAM.a);
  const L = Math.abs(W * Math.sin(BEAM.a)) + Math.abs(H * Math.cos(BEAM.a));
  /* t, the distance along the pattern, as A*X + B*Y + C for a point on the stage */
- return {A: sc * dx, B: sc * dy, C: (ox - x0 * sc - W / 2) * dx + (oy - y0 * sc - H / 2) * dy + L / 2, W, H, sc};
+ const A = sc * dx, B = sc * dy, C0 = (ox - x0 * sc - W / 2) * dx + (oy - y0 * sc - H / 2) * dy + L / 2, P = BEAM.period;
+ const tc = A * CIGAR_AT[0] + B * CIGAR_AT[1] + C0, ph = BEAM.from + (P - BEAM.from) / 2 - (((tc % P) + P) % P);
+ return {A, B, C: C0 + ph, ph, W, H, sc};
+}
+/* the wall's beams, moved along by the same amount (stops shifted, so the repeat has no seam) */
+function wallBeams(ph){
+ const P = BEAM.period, a = (((BEAM.from - ph) % P) + P) % P, b = a + (P - BEAM.from);
+ $('blinds').style.backgroundImage = b <= P
+  ? `repeating-linear-gradient(168deg,transparent 0 ${a.toFixed(2)}px,var(--stripe) ${a.toFixed(2)}px ${b.toFixed(2)}px,transparent ${b.toFixed(2)}px ${P}px)`
+  : `repeating-linear-gradient(168deg,var(--stripe) 0 ${(b - P).toFixed(2)}px,transparent ${(b - P).toFixed(2)}px ${a.toFixed(2)}px,var(--stripe) ${a.toFixed(2)}px ${P}px)`;
 }
 function fallAt(X, Y){   /* the wall beams fade away from the window the same way as #blinds' own mask */
  const {ox, oy, sc, x0, y0} = STG, W = innerWidth, H = innerHeight;
@@ -774,10 +786,10 @@ function glassBands(g, f){
   if (g.dome) { const qx = X - cx, qy = Y - cy, rho = Math.min(1, Math.hypot(qx, qy) / R), k = 1 + g.b * (1 - rho * rho); return [cx + qx * k, cy + qy * k]; }
   const u = Math.max(-1, Math.min(1, (X - cx) / hw)); return [X, Y + g.bow * (1 - u * u)];
  };
- /* t at the centre, shifted: the glass stands nearer the window, so it shows the band from a little to its right */
+ /* t at the centre; the clock, the disc and the programme glass stand a little nearer the window, so they show the band
+    from a little to their right, while the bar's glass and silver take the very beam that throws their shadow */
  const P = BEAM.period, t0 = f.A * (cx - (g.s || 0)) + f.B * cy + f.C;
- /* round things on the console sit well out from the wall; how far is a guess, so the beam is set to cross their middle */
- const tc = g.centre ? t0 + (BEAM.from + (P - BEAM.from) / 2 - (((t0 % P) + P) % P)) : t0;
+ const tc = t0;
  let d = '';
  for (let k = Math.floor((tc - R * n) / P) - 1; k <= Math.ceil((tc + R * n) / P) + 1; k++) {
   const t1 = k * P + BEAM.from, t2 = k * P + P, side = [];
@@ -792,7 +804,8 @@ function glassBands(g, f){
 }
 function glassLight(){
  if (!STG) return;
- const f = beamFrame(), boost = 1 / (1 - .8 * shadeNow), sa = +getComputedStyle(document.documentElement).getPropertyValue('--stripeA') || .85;
+ const f = beamFrame(); wallBeams(f.ph);
+ const boost = 1 / (1 - .8 * shadeNow), sa = +getComputedStyle(document.documentElement).getPropertyValue('--stripeA') || .85;
  let defs = '', out = '';
  GLASS.forEach(g => {
   const {cx, cy} = g.dome ? glassAt(g) : {cx: (g.x0 + g.x1) / 2, cy: (g.y0 + g.y1) / 2};
