@@ -1295,16 +1295,15 @@ function irisDraw(a){
  });
  $('progIris').style.visibility = a >= IRIS.open - .5 ? 'hidden' : 'visible';
 }
-function irisGo(to, ms){ irisFrom = irisA; irisTo = to; irisT0 = performance.now(); irisMs = ms; }
+function irisGo(to, ms){ if (to === 0 && irisA >= IRIS.open - .5) irisPick(); irisFrom = irisA; irisTo = to; irisT0 = performance.now(); irisMs = ms; }
 function irisStep(t){
  if (irisA === irisTo) return;
  if (isEink()) { irisA = irisTo; irisDraw(irisA); return; }
  const p = Math.min(1, (t - irisT0) / irisMs), e = p < .5 ? 4 * p * p * p : 1 - (-2 * p + 2) ** 3 / 2;
  irisA = p >= 1 ? irisTo : irisFrom + (irisTo - irisFrom) * e;
- if (p >= 1 && irisTo === 0) irisPick();
  irisDraw(irisA);
 }
-/* Easter egg: the closed iris wears one of several Deco faces; it picks another each time it shuts */
+/* Easter egg: the closed iris wears one of several Deco faces. It takes a new one while the blades are still out of sight, as the set is switched off, so it closes already wearing it */
 const IRIS_ARTS = 6; let irisArt = -1;
 function irisPick(){ let n; do n = Math.floor(Math.random() * IRIS_ARTS); while (n === irisArt && IRIS_ARTS > 1); irisArt = n; leafArt.forEach(u => u.setAttribute('href', '#irisArt' + n)); }
 irisPick();
