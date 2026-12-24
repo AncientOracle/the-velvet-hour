@@ -742,9 +742,12 @@ const GLASS = [
  {id: 'disc', dome: true, cx: 800, cy: 84, r: 84.5, s: -24, b: .22, cut: 84.5, shadow: 84.5, rides: true},
  {id: 'prog', dome: true, cx: 1254, cy: 640, r: 120, s: -14, b: .3, cut: 120},
  {id: 'dial', dome: true, cx: 346, cy: 640, r: 120, s: -14, b: .3, cut: 120},
- {id: 'dec', clip: 'M1302 444 L1300 398 Q1300 382 1312 376 L1328 370 L1328 360 L1340 360 L1340 370 L1356 376 Q1368 382 1368 398 L1366 444 Z', x0: 1298, x1: 1370, y0: 356, y1: 446, s: -10, bow: 4},
- {id: 'tum', clip: 'M1390 412 L1426 412 L1423 444 L1393 444 Z', x0: 1388, x1: 1428, y0: 410, y1: 446, s: -8, bow: 2.5}
+ {id: 'ash', dome: true, cx: 1190, cy: 424, r: 56, b: .3, centre: true, gain: 2, clip: '<path d="M1136 418 A54 30 0 0 0 1244 418 Z"/><ellipse cx="1190" cy="418" rx="54" ry="8"/>', cast: [-18, 6]},
+ {id: 'dec', clip: 'M1302 444 L1300 398 Q1300 382 1312 376 L1328 370 L1328 360 L1340 360 L1340 370 L1356 376 Q1368 382 1368 398 L1366 444 Z', x0: 1298, x1: 1370, y0: 356, y1: 446, centre: true, bow: 12, cast: [-18, 6]},
+ {id: 'tum', clip: 'M1390 412 L1426 412 L1423 444 L1393 444 Z', x0: 1388, x1: 1428, y0: 410, y1: 446, centre: true, bow: 6, cast: [-12, 5]}
 ];
+/* things that aren't glass but still stand in the light: the cigar casts its shadow with the ashtray's */
+const CASTERS = [{d: 'M1094 413.5 H1196 V424 H1094 Z', cast: [-18, 6]}];
 function glassAt(g){ return g.rides ? {cx: g.cx, cy: g.cy + headDy} : {cx: g.cx, cy: g.cy}; }
 function beamFrame(){
  const {ox, oy, sc, x0, y0} = STG, W = innerWidth, H = innerHeight, dx = Math.sin(BEAM.a), dy = -Math.cos(BEAM.a);
@@ -766,7 +769,9 @@ function glassBands(g, f){
   const u = Math.max(-1, Math.min(1, (X - cx) / hw)); return [X, Y + g.bow * (1 - u * u)];
  };
  /* t at the centre, shifted: the glass stands nearer the window, so it shows the band from a little to its right */
- const tc = f.A * (cx - g.s) + f.B * cy + f.C, P = BEAM.period;
+ const P = BEAM.period, t0 = f.A * (cx - (g.s || 0)) + f.B * cy + f.C;
+ /* round things on the console sit well out from the wall; how far is a guess, so the beam is set to cross their middle */
+ const tc = g.centre ? t0 + (BEAM.from + (P - BEAM.from) / 2 - (((t0 % P) + P) % P)) : t0;
  let d = '';
  for (let k = Math.floor((tc - R * n) / P) - 1; k <= Math.ceil((tc + R * n) / P) + 1; k++) {
   const t1 = k * P + BEAM.from, t2 = k * P + P, side = [];
@@ -786,9 +791,9 @@ function glassLight(){
  GLASS.forEach(g => {
   const {cx, cy} = g.dome ? glassAt(g) : {cx: (g.x0 + g.x1) / 2, cy: (g.y0 + g.y1) / 2};
   const op = Math.min(1, fallAt(cx, cy) * sa * boost);
-  const clip = g.dome ? `<circle cx="${cx}" cy="${cy.toFixed(1)}" r="${g.r}"/>` : `<path d="${g.clip}"/>`;
+  const clip = g.dome ? (g.clip || `<circle cx="${cx}" cy="${cy.toFixed(1)}" r="${g.r}"/>`) : `<path d="${g.clip}"/>`;
   defs += `<clipPath id="gb-${g.id}c">${clip}</clipPath>`;
-  out += `<g id="gb-${g.id}" clip-path="url(#gb-${g.id}c)" opacity="${op.toFixed(3)}"><g${g.rides ? ' style="opacity:var(--dkA)"' : ''}><path d="${op > .003 ? glassBands(g, f) : ''}" style="fill:var(--stripe)"/></g></g>`;
+  out += `<g id="gb-${g.id}" clip-path="url(#gb-${g.id}c)" opacity="${op.toFixed(3)}"><g${g.rides ? ' style="opacity:var(--dkA)"' : ''}>${(op > .003 ? `<path d="${glassBands(g, f)}" style="fill:var(--stripe)"/>` : '').repeat(g.gain || 1)}</g></g>`;   /* polished silver throws the light back harder */
  });
  $('glassBeams').innerHTML = `<defs>${defs}</defs>${out}`;
  blindsMask();
@@ -800,7 +805,10 @@ function blindsMask(){
   if (g.dome) { const {cx, cy} = glassAt(g); cut.push(`<circle cx="${cx}" cy="${cy.toFixed(1)}" r="${g.cut}"/>`);
    if (g.shadow) cut.push(`<circle cx="${(cx - g.shadow * .3).toFixed(1)}" cy="${(cy + g.shadow * .12).toFixed(1)}" r="${(g.shadow * .92).toFixed(1)}" filter="url(#s)"/>`); }
   else cut.push(`<path d="${g.clip}"/>`);
+  if (g.dome && g.clip) { cut.pop(); if (g.shadow) cut.pop(); cut.push(g.clip); }
+  if (g.cast) cut.push(`<g transform="translate(${g.cast[0]} ${g.cast[1]})" filter="url(#s)">${g.dome ? g.clip : `<path d="${g.clip}"/>`}</g>`);
  });
+ CASTERS.forEach(c => cut.push(`<g transform="translate(${c.cast[0]} ${c.cast[1]})" filter="url(#s)"><path d="${c.d}"/></g>`));
  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}"><defs>`
   + `<radialGradient id="f" cx=".74" cy=".3" r=".7" gradientTransform="translate(.74 .3) scale(1 1.2857) translate(-.74 -.3)"><stop offset=".25" stop-color="#fff"/><stop offset=".75" stop-color="#fff" stop-opacity="0"/></radialGradient>`
   + `<filter id="s" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="${(5 / sc).toFixed(1)}"/></filter>`
