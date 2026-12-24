@@ -116,6 +116,10 @@ body.eink #hint{background:#fff;color:#000;border-color:#000;outline-color:#000;
 /* a burgundy silk bookmark slipping out from under the Now Receiving page and curling over the edge of the book */
 .ribbon{position:absolute;top:calc(100% - var(--pad));right:calc(var(--pad) + 4%);width:clamp(14px,2.6%,30px);aspect-ratio:.32;z-index:3;pointer-events:none;filter:drop-shadow(1px 3px 2px rgba(0,0,0,.55))}
 #penMsg{color:#a62a26;font-style:italic;min-height:var(--lh)}
+/* small print at the foot of the page: where to find more stations */
+.findnew{margin:calc(var(--lh) * 1.6) 0 0;font-size:.74em;line-height:1.5;font-style:italic;color:#3a3a52;text-align:center;text-wrap:pretty}
+.findnew span{font-style:normal;color:#7a2418;font-size:.8em;margin-right:.3em}
+.findnew a{color:#7a2418;text-decoration:underline;text-decoration-style:dotted;text-underline-offset:2px}
 @media (max-width:700px),(max-height:520px) and (orientation:landscape){.book{--pad:12px;width:94vw;height:90vh;aspect-ratio:auto;padding:12px;grid-template-columns:1fr;grid-template-rows:1fr 1fr;gap:8px}.page.left,.page.right{border-radius:4px}.page{--fs:14px}.sheet{padding:var(--lh) 6% var(--lh) 7%}}
 /* a phone held sideways keeps the ledger open flat, two pages side by side, each scrolling on its own */
 @media (max-height:520px) and (orientation:landscape) and (min-width:701px){.book{grid-template-columns:1.4fr 1fr;grid-template-rows:minmax(0,1fr);gap:0;height:92vh;height:92dvh}.page.left{border-radius:4px 0 0 4px}.page.right{border-radius:0 4px 4px 0}.page{--fs:13px}.imprint{width:72%;max-width:230px}}
@@ -622,6 +626,7 @@ body.eink #progIris{display:none}
     <p id="penMsg"></p>
     <div class="row-btns"><button class="btn" type="submit">Enter in the log</button><button class="btn ghost" type="button" id="close">Close the ledger</button></div>
    </form>
+   <p class="findnew"><span aria-hidden="true">&#9670;</span> Other frequencies may be found in the station directory at <a href="https://www.radio-browser.info/" target="_blank" rel="noopener">radio-browser.info</a>. Copy a station&#8217;s streaming audio link, not its web page address. It must begin with https://, for plain http links will not play on this set.</p>
   </div></div>
   <svg class="ribbon" viewBox="0 0 32 100" aria-hidden="true"><defs><linearGradient id="silk" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3e0812"/><stop offset=".35" stop-color="#8a1c2e"/><stop offset=".55" stop-color="#a8344a"/><stop offset="1" stop-color="#4a0b17"/></linearGradient></defs>
    <path d="M5 0 H23 V20 C23 34 30 42 29 58 L28 96 L20.5 87 L13 96 L13 60 C13 46 5 38 5 24 Z" fill="url(#silk)"/>
