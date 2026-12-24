@@ -34,9 +34,23 @@ body{-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:trans
 #stage{position:absolute;left:0;top:0;width:1460px;height:900px;transform-origin:0 0;z-index:2}
 #stage svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 #shade{position:fixed;inset:0;pointer-events:none;z-index:3;mix-blend-mode:multiply;background:rgb(40,46,72);opacity:var(--shade)}
-#blinds{position:fixed;inset:0;pointer-events:none;z-index:5;mix-blend-mode:screen;opacity:var(--stripeA);
- background:repeating-linear-gradient(168deg,transparent 0 36px,var(--stripe) 36px 64px);
- -webkit-mask-image:radial-gradient(ellipse 70% 90% at 74% 30%,#000 0,#000 25%,transparent 75%);mask-image:radial-gradient(ellipse 70% 90% at 74% 30%,#000 0,#000 25%,transparent 75%)}
+/* light through the blinds, from a window off to the right that you never see. The wall gets straight beams. Anything that
+   stands out from the wall catches them a little further along and casts a shadow to its left; the clock, the lamp's disc,
+   the programme window, the dial glass, the decanter and the tumbler bend them over their curved glass. The script draws
+   those, and cuts their shapes and shadows out of the wall's beams with a mask it rebuilds as things move */
+:root{--ckx:-999px;--cky:-999px;--ckr:1px;--dkA:1}
+.beams{position:fixed;inset:0;pointer-events:none;z-index:5;mix-blend-mode:screen;opacity:var(--stripeA);
+ background:repeating-linear-gradient(168deg,transparent 0 36px,var(--stripe) 36px 64px)}
+#blinds{-webkit-mask-image:radial-gradient(ellipse 70% 90% at 74% 30%,#000 0,#000 25%,transparent 75%);mask-image:radial-gradient(ellipse 70% 90% at 74% 30%,#000 0,#000 25%,transparent 75%);-webkit-mask-size:100% 100%;mask-size:100% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
+#glassBeams{mix-blend-mode:screen;pointer-events:none}
+body.eink #glassBeams{display:none}
+/* STREETLAMP TEST (night only): the shadow of the street lamp outside the unseen window, thrown long and slanted across
+   the wall like the blinds' beams. To take it out, delete every block marked STREETLAMP TEST */
+#nightLamp{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5;mix-blend-mode:multiply;opacity:.8;display:none;
+ -webkit-mask-image:radial-gradient(circle at var(--ckx) var(--cky),transparent calc(var(--ckr) * .92),#000 calc(var(--ckr) * .95));mask-image:radial-gradient(circle at var(--ckx) var(--cky),transparent calc(var(--ckr) * .92),#000 calc(var(--ckr) * .95))}
+body[data-sky=night] #nightLamp{display:block}
+body.eink #nightLamp{display:none}
+/* end STREETLAMP TEST */
 #hint{position:fixed;left:50%;bottom:max(14px,env(safe-area-inset-bottom));transform:translateX(-50%);width:max-content;max-width:86vw;box-sizing:border-box;padding:10px 18px;text-align:center;font:15px/1.35 "Poiret One",sans-serif;letter-spacing:.04em;color:#f3e6c8;background:#120a05;border:1px solid #b8892e;outline:1px solid rgba(184,137,46,.45);outline-offset:3px;border-radius:3px;box-shadow:0 8px 24px rgba(0,0,0,.6);z-index:6;display:none;pointer-events:none}
 #hint b{display:block;font-weight:normal;font-size:12px;letter-spacing:.22em;color:#d9b25a;margin-bottom:2px}
 body.eink #hint{background:#fff;color:#000;border-color:#000;outline-color:#000;box-shadow:none}body.eink #hint b{color:#000}
@@ -122,7 +136,7 @@ body.eink #hint{background:#fff;color:#000;border-color:#000;outline-color:#000;
 #opMenu button:focus-visible{outline:2px solid #ffe7a6}
 #opPlate:focus-visible rect:nth-child(2){stroke:#ffe7a6;stroke-width:2}
 /* E-ink: no glow, no rain, no motion, high-contrast greys */
-body.eink #shade,body.eink #blinds,body.eink #glow,body.eink #glow2,body.eink #window,body.eink #smoke,body.eink #hS,body.eink .burl{display:none}
+body.eink #shade,body.eink .beams,body.eink #glow,body.eink #glow2,body.eink #window,body.eink #smoke,body.eink #hS,body.eink .burl{display:none}
 body.eink .drop,body.eink .wisp,body.eink .ember{animation:none}
 body.eink #stage{filter:grayscale(1) contrast(1.35)}
 body.eink .woodbase{fill:#cfcfcf}
@@ -561,13 +575,29 @@ body.eink #progIris{display:none}
 
  <!-- knobs are drawn by the script -->
  <g id="knobs"></g>
+ <!-- the beams through the blinds, bent over curved glass: drawn by the script -->
+ <g id="glassBeams"></g>
 </svg>
 </div>
 
 
 <div id="shade"></div>
 <div id="glow2"></div>
-<div id="blinds"></div>
+<div id="blinds" class="beams"></div>
+<!-- STREETLAMP TEST: a 1920s lantern on a scrolled iron arm, reaching in from the right, its shadow stretched and slanted -->
+<svg id="nightLamp" aria-hidden="true"><defs><filter id="nlBlur" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="2.4"/></filter></defs>
+ <g id="nlG"><g transform="translate(1296 100) skewY(-12) scale(1.4 1.18)" fill="#2a1c10" stroke="#2a1c10" filter="url(#nlBlur)">
+  <path d="M230 2 C170 0 120 4 96 26" fill="none" stroke-width="6"/>
+  <path d="M230 18 C190 16 160 20 140 32 C126 40 128 54 140 54 C150 54 150 42 142 42" fill="none" stroke-width="3"/>
+  <path d="M96 26 V36" fill="none" stroke-width="3"/>
+  <path d="M94 30 h4 v-8 l-2 -5 l-2 5 Z" stroke="none"/>
+  <path d="M78 46 L114 46 L104 36 L88 36 Z" stroke="none"/>
+  <path d="M80 47 L112 47 L105 92 L87 92 Z" stroke="none" opacity=".75"/>
+  <path d="M83 92 H109 L104 100 H88 Z" stroke="none"/>
+  <path d="M96 100 V108" fill="none" stroke-width="2.4"/>
+ </g></g>
+</svg>
+<!-- end STREETLAMP TEST -->
 <div id="hint"><b>THE VELVET HOUR</b>Built for landscape. <span id="hintDev">Turn your tablet sideways.</span></div>
 <div id="optics">
  <div id="opMenu" hidden role="dialog" aria-label="Optics">
@@ -682,6 +712,8 @@ const au = $('au');
 
 /* ---------- views: desktop and tablet show the room, E-ink in still greys; phones use the tablet view ---------- */
 const VB = {desktop:[70, 0, 1460, 900], tablet:[120, 0, 1360, 890]};
+const CLOCK_AT = [1290, 190];
+let STG = null, headDy = 0, shadeNow = .42, lastGlass = 0;                                       /* the wall clock's centre on the stage */
 let view = 'desktop', shape = 'desktop';
 const isEink = () => document.body.classList.contains('eink');
 function shapeFor(){ const w = innerWidth, h = innerHeight; if (w < h || w < 760 || h < 430) return 'tablet'; return matchMedia('(pointer: coarse)').matches ? 'tablet' : 'desktop'; }
@@ -704,13 +736,96 @@ function layout(){
  const ox = (vw - w * sc) / 2, oy = Math.max(0, (vh - h * sc) / 2), st = $('stage').style;
  st.width = w + 'px'; st.height = h + 'px'; st.transform = `translate(${ox}px,${oy}px) scale(${sc})`;
  $('floor').style.top = (oy + (872 - y0) * sc) + 'px';
- placeGlow();
+ STG = {ox, oy, sc, x0, y0};
+ const rs = document.documentElement.style;   /* the clock on screen, for the street lamp test's cut-out */
+ rs.setProperty('--ckx', (ox + (CLOCK_AT[0] - x0) * sc).toFixed(1) + 'px'); rs.setProperty('--cky', (oy + (CLOCK_AT[1] - y0) * sc).toFixed(1) + 'px'); rs.setProperty('--ckr', (104 * sc).toFixed(1) + 'px');
+ $('nlG').setAttribute('transform', `translate(${ox.toFixed(1)} ${oy.toFixed(1)}) scale(${sc.toFixed(4)}) translate(${-x0} ${-y0})`);   /* STREETLAMP TEST */
+ placeGlow(); glassLight();
 }
 /* the lamp's light on the wall follows the disc wherever the view puts it */
 function placeGlow(){
  const r = $('disc').getBoundingClientRect(); if (!r.width) return;
  const sc = r.width / 160, gx = r.left + r.width / 2, gy = r.top + r.height / 2;
  [$('glow'), $('glow2')].forEach(g => { g.style.left = gx + 'px'; g.style.top = gy + 'px'; g.style.transform = `scale(${sc})`; });
+}
+/* ---------- the light through the blinds on things that stand off the wall ----------
+   The wall's beams are a screen-space pattern (168 degrees, a 28px band every 64px). For each piece of glass the same bands
+   are worked out in stage units, moved along a little (it stands nearer the window than the wall), bent over the glass
+   (a dome bows them outward from its centre, a bottle or tumbler curves them round its body) and clipped to its shape.
+   The wall's beams get a mask with those shapes, and the clock's and disc's shadows, cut out */
+const BEAM = {a: 168 * Math.PI / 180, period: 64, from: 36};
+const GLASS = [
+ {id: 'clock', dome: true, cx: 1290, cy: 190, r: 82, s: -28, b: .26, cut: 94, shadow: 104},
+ {id: 'disc', dome: true, cx: 800, cy: 84, r: 84.5, s: -24, b: .22, cut: 84.5, shadow: 84.5, rides: true},
+ {id: 'prog', dome: true, cx: 1254, cy: 640, r: 120, s: -14, b: .3, cut: 120},
+ {id: 'dial', dome: true, cx: 346, cy: 640, r: 120, s: -14, b: .3, cut: 120},
+ {id: 'dec', clip: 'M1302 444 L1300 398 Q1300 382 1312 376 L1328 370 L1328 360 L1340 360 L1340 370 L1356 376 Q1368 382 1368 398 L1366 444 Z', x0: 1298, x1: 1370, y0: 356, y1: 446, s: -10, bow: 4},
+ {id: 'tum', clip: 'M1390 412 L1426 412 L1423 444 L1393 444 Z', x0: 1388, x1: 1428, y0: 410, y1: 446, s: -8, bow: 2.5}
+];
+function glassAt(g){ return g.rides ? {cx: g.cx, cy: g.cy + headDy} : {cx: g.cx, cy: g.cy}; }
+function beamFrame(){
+ const {ox, oy, sc, x0, y0} = STG, W = innerWidth, H = innerHeight, dx = Math.sin(BEAM.a), dy = -Math.cos(BEAM.a);
+ const L = Math.abs(W * Math.sin(BEAM.a)) + Math.abs(H * Math.cos(BEAM.a));
+ /* t, the distance along the pattern, as A*X + B*Y + C for a point on the stage */
+ return {A: sc * dx, B: sc * dy, C: (ox - x0 * sc - W / 2) * dx + (oy - y0 * sc - H / 2) * dy + L / 2, W, H, sc};
+}
+function fallAt(X, Y){   /* the wall beams fade away from the window the same way as #blinds' own mask */
+ const {ox, oy, sc, x0, y0} = STG, W = innerWidth, H = innerHeight;
+ const ex = (ox + (X - x0) * sc - .74 * W) / (.7 * W), ey = (oy + (Y - y0) * sc - .3 * H) / (.9 * H);
+ return Math.max(0, Math.min(1, 1 - (Math.hypot(ex, ey) - .25) / .5));
+}
+function glassBands(g, f){
+ const {cx, cy} = g.dome ? glassAt(g) : {cx: (g.x0 + g.x1) / 2, cy: (g.y0 + g.y1) / 2};
+ const R = g.dome ? g.r : Math.hypot(g.x1 - g.x0, g.y1 - g.y0) / 2 + 2, hw = g.dome ? 0 : (g.x1 - g.x0) / 2;
+ const n = Math.hypot(f.A, f.B), ux = f.B / n, uy = -f.A / n;           /* along a band */
+ const bend = (X, Y) => {
+  if (g.dome) { const qx = X - cx, qy = Y - cy, rho = Math.min(1, Math.hypot(qx, qy) / R), k = 1 + g.b * (1 - rho * rho); return [cx + qx * k, cy + qy * k]; }
+  const u = Math.max(-1, Math.min(1, (X - cx) / hw)); return [X, Y + g.bow * (1 - u * u)];
+ };
+ /* t at the centre, shifted: the glass stands nearer the window, so it shows the band from a little to its right */
+ const tc = f.A * (cx - g.s) + f.B * cy + f.C, P = BEAM.period;
+ let d = '';
+ for (let k = Math.floor((tc - R * n) / P) - 1; k <= Math.ceil((tc + R * n) / P) + 1; k++) {
+  const t1 = k * P + BEAM.from, t2 = k * P + P, side = [];
+  [t1, t2].forEach((t, j) => {
+   const off = (t - tc) / n, px = cx + off * f.A / n, py = cy + off * f.B / n, pts = [];   /* the line's nearest point to the centre */
+   for (let i = 0; i <= 16; i++) { const u = (i / 16 * 2 - 1) * R * 1.15; pts.push(bend(px + ux * u, py + uy * u)); }
+   side.push(j ? pts.reverse() : pts);
+  });
+  d += 'M' + side[0].concat(side[1]).map(p => p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join('L') + 'Z';
+ }
+ return d;
+}
+function glassLight(){
+ if (!STG) return;
+ const f = beamFrame(), boost = 1 / (1 - .8 * shadeNow), sa = +getComputedStyle(document.documentElement).getPropertyValue('--stripeA') || .85;
+ let defs = '', out = '';
+ GLASS.forEach(g => {
+  const {cx, cy} = g.dome ? glassAt(g) : {cx: (g.x0 + g.x1) / 2, cy: (g.y0 + g.y1) / 2};
+  const op = Math.min(1, fallAt(cx, cy) * sa * boost);
+  const clip = g.dome ? `<circle cx="${cx}" cy="${cy.toFixed(1)}" r="${g.r}"/>` : `<path d="${g.clip}"/>`;
+  defs += `<clipPath id="gb-${g.id}c">${clip}</clipPath>`;
+  out += `<g id="gb-${g.id}" clip-path="url(#gb-${g.id}c)" opacity="${op.toFixed(3)}"><g${g.rides ? ' style="opacity:var(--dkA)"' : ''}><path d="${op > .003 ? glassBands(g, f) : ''}" style="fill:var(--stripe)"/></g></g>`;
+ });
+ $('glassBeams').innerHTML = `<defs>${defs}</defs>${out}`;
+ blindsMask();
+}
+/* the wall's beams lose the glass shapes and the clock's and disc's shadows (they fall left and a little down) */
+function blindsMask(){
+ const {ox, oy, sc, x0, y0} = STG, W = innerWidth, H = innerHeight, cut = [];
+ GLASS.forEach(g => {
+  if (g.dome) { const {cx, cy} = glassAt(g); cut.push(`<circle cx="${cx}" cy="${cy.toFixed(1)}" r="${g.cut}"/>`);
+   if (g.shadow) cut.push(`<circle cx="${(cx - g.shadow * .3).toFixed(1)}" cy="${(cy + g.shadow * .12).toFixed(1)}" r="${(g.shadow * .92).toFixed(1)}" filter="url(#s)"/>`); }
+  else cut.push(`<path d="${g.clip}"/>`);
+ });
+ const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}"><defs>`
+  + `<radialGradient id="f" cx=".74" cy=".3" r=".7" gradientTransform="translate(.74 .3) scale(1 1.2857) translate(-.74 -.3)"><stop offset=".25" stop-color="#fff"/><stop offset=".75" stop-color="#fff" stop-opacity="0"/></radialGradient>`
+  + `<filter id="s" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="${(5 / sc).toFixed(1)}"/></filter>`
+  + `<mask id="m" maskUnits="userSpaceOnUse" x="0" y="0" width="${W}" height="${H}"><rect width="${W}" height="${H}" fill="#fff"/>`
+  + `<g fill="#000" transform="translate(${ox.toFixed(1)} ${oy.toFixed(1)}) scale(${sc.toFixed(4)}) translate(${-x0} ${-y0})">${cut.join('')}</g></mask></defs>`
+  + `<rect width="${W}" height="${H}" fill="url(#f)" mask="url(#m)"/></svg>`;
+ const url = `url("data:image/svg+xml,${encodeURIComponent(svg)}")`, st = $('blinds').style;
+ st.webkitMaskImage = url; st.maskImage = url;
 }
 let lastLamp = '', lastHands = '', lastPaper = '', started = false;
 let resizeQueued = false;
@@ -811,7 +926,8 @@ function light(){
  root.setProperty('--stripeA', mix(.85, 1, day).toFixed(2));
  root.setProperty('--wallLift', (day * .7).toFixed(2));
  root.setProperty('--rainA', mix(1, .3, day).toFixed(2));
- root.setProperty('--shade', mix(.48, .04, day).toFixed(2));
+ shadeNow = mix(.48, .04, day); root.setProperty('--shade', shadeNow.toFixed(2));
+ if (typeof glassLight === 'function') glassLight();
  document.body.dataset.sky = e > 6 ? 'day' : e > -6 ? 'dusk' : 'night';
  lampLight();
 }
@@ -1015,6 +1131,7 @@ function discColour(w){ return w < .3 ? lerp3(C0, C1, w / .3) : w < .75 ? lerp3(
 function lampLight(){
  /* E-ink redraws slowly, so the lamp there warms in three still steps (same 13 seconds) */
  const ink = isEink(), wq = ink ? Math.floor(warm * 3 + 1e-9) / 3 : warm, lq = ink ? Math.round(lit) : lit;
+ document.documentElement.style.setProperty('--dkA', (1 - wq).toFixed(3));   /* the glowing disc drowns the beams across it */
  const key = ink ? wq + '|' + lq : '';
  if (ink && key === lastLamp) return; lastLamp = key;
  lampPaint(wq, lq);
@@ -1046,6 +1163,8 @@ function towerDraw(r){
  [0, 1, 2, 3].forEach(i => $('tier' + i).setAttribute('transform', `translate(0 ${off[i].toFixed(2)})`));
  const head = `translate(0 ${off[0].toFixed(2)})`;
  $('lampHead').setAttribute('transform', head); $('halo').setAttribute('transform', head);
+ headDy = off[0]; placeGlow();
+ const now = performance.now(); if (r <= 0 || r >= 1 || now - lastGlass > 90) { lastGlass = now; glassLight(); }   /* a few times a second while it moves */                      /* the glow, the disc's beams and its shadow ride with it */
 }
 function frame(t){
  const dt = Math.min(.1, (t - last) / 1000); last = t;
@@ -1223,9 +1342,9 @@ $('pen').addEventListener('submit', e => {
 });
 
 /* ---------- the wall clock: the listener's own local time, with the real phase of the moon ---------- */
-const CK = [1290, 190];
+const CK = CLOCK_AT;
 {
- const [cx, cy] = CK; let g = `<circle cx="${cx + 4}" cy="${cy + 8}" r="100" fill="#000" opacity=".55" filter="url(#blur4)"/>`;
+ const [cx, cy] = CK; let g = `<circle cx="${cx - 6}" cy="${cy + 6}" r="100" fill="#000" opacity=".55" filter="url(#blur4)"/>`;   /* its close shadow falls away from the window, like the beams' */
  for (let i = 0; i < 48; i++) {                                     /* the sunburst rim */
   const a = i * 7.5, long = i % 2 === 0, R = long ? 104 : 96, w = long ? 2.6 : 1.8;
   const [x1, y1] = pt(cx, cy, 79, a - w), [x2, y2] = pt(cx, cy, R, a), [x3, y3] = pt(cx, cy, 79, a + w);

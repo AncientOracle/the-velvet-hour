@@ -53,6 +53,7 @@ Stations belong to their broadcasters. Streams can move or close; edit the `SEED
 - One file, `index.html`. Open it in a browser, or serve it from any static host.
 - Streams must be `https://`.
 - On iPhone and iPad the volume knob sets the static only; use the side buttons for the station.
+- The light in the room comes through Venetian blinds at a window off to the right, which you never see.
 - The room asks for no location permission. Add `#day`, `#dusk` or `#night` to the address to change the light.
 - Now playing is read from the station's public status page where it publishes one.
 - Your log and a few other things are kept in your browser only.
