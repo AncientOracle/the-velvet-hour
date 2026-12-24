@@ -654,7 +654,7 @@ const SEED = [
 ].map((s, i, all) => ({kc: Math.round(560 + i * (1010 / (all.length - 1))), entered: '1926-10-01', ...s}));   /* spread evenly across the band, however many there are; built-ins share the set's own date */
 SEED.forEach(s => { if (!s.country) console.error('Station without a home:', s.name); });
 
-const K = {view:'velvethour.view', wp:'velvethour.wallpaper', state:'velvethour.state', added:'velvethour.added', struck:'velvethour.struck', listened:'velvethour.listened', ice:'velvethour.ice'};
+const K = {view:'velvethour.view', wp:'velvethour.wallpaper', state:'velvethour.state', added:'velvethour.added', struck:'velvethour.struck'};
 const store = {
  get(k, d){ try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch(e){ return d; } },
  set(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} }
@@ -1058,16 +1058,17 @@ function frame(t){
  if (nowW > 158 && current && !isEink()) { marquee -= dt * 26; if (marquee < -nowW - 30) marquee = 160; $('pNow').setAttribute('text-anchor', 'start'); $('pNow').setAttribute('x', (1176 + marquee).toFixed(1)); }
  else { $('pNow').setAttribute('text-anchor', 'middle'); $('pNow').setAttribute('x', 1254); }
  clock(); irisStep(t);
- if (on && current && !au.paused) { listened += dt; session.sec += dt; if (t - lastSave > 5000) { lastSave = t; store.set(K.listened, listened); store.set(K.ice, session); bar(); } }
+ if (on && current && !au.paused) { session.sec += dt; if (t - lastSave > 5000) { lastSave = t; bar(); } }
  requestAnimationFrame(frame);
 }
 
-/* the decanter drops a hair for every hour listened and the cigar burns down with it; the ice melts through a long evening.
-   The bottle runs dry after 43 hours of listening; the cigar goes out with it, and five listening hours later a fresh bottle and a fresh cigar arrive */
-const BOTTLE_HRS = 43, DRY_HRS = 5;
-let listened = +store.get(K.listened, 0) || 0, session = store.get(K.ice, {sec: 0, off: 0});
+/* the decanter goes down a step for every half hour of listening and the cigar burns down with it: the bottle is empty after
+   two hours, the ember goes out and the smoke stops, and it stays that way while the set plays. The ice melts as the evening goes.
+   Switching the set off resets the lot: a full bottle, fresh ice and a freshly lit cigar, counting again from the next switch-on */
+const POUR_SECS = 1800, POURS = 4;
+const session = {sec: 0};
 function bar(){
- const hrs = (listened / 3600) % (BOTTLE_HRS + DRY_HRS), burnt = Math.min(1, hrs / BOTTLE_HRS), dry = burnt >= 1, lvl = .86 * (1 - burnt);
+ const poured = Math.min(POURS, Math.floor(session.sec / POUR_SECS)), burnt = poured / POURS, dry = poured >= POURS, lvl = .86 * (1 - burnt);
  const top = dry ? 446 : 444 - lvl * (444 - 372);
  $('decW').setAttribute('y', top.toFixed(1)); $('decW').setAttribute('height', (446 - top).toFixed(1)); $('decS').setAttribute('y', top.toFixed(1)); $('decS').setAttribute('opacity', dry ? 0 : .8);
  cigar(burnt, dry);
@@ -1142,8 +1143,7 @@ function setPower(v){
  if (on) {
   startNoise();
   if (!unlocked) { au.src = silentWav(); au.play().catch(() => {}); unlocked = true; }
-  if (Date.now() - (session.off || 0) > 15 * 60000) session.sec = 0;     /* fresh ice after a quarter hour away */
- } else { session.off = Date.now(); store.set(K.ice, session); au.pause(); }
+ } else { session.sec = 0; au.pause(); }
  current = null; update(true); bar();
 }
 $('pwr').addEventListener('click', () => setPower(!on));
