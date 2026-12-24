@@ -17,8 +17,9 @@ The clock on the wall keeps your own time.
 ## Use
 
 - **Power:** tap the left knob. The jewel above it glows green when the set is on and red when it is off.
-- **Tuning:** turn the big centre knob (drag, scroll, or arrow keys); it is geared about three to one. For a quick move, drag the needle round the dial with a finger or the mouse.
+- **Tuning:** turn the big centre knob (drag, scroll, or arrow keys); it is geared about three to one. For a quick move, drag the needle round the dial with a finger or the mouse. Let go within a hair of a station and the set catches it, settling the needle on its dot with a clean signal.
 - **Volume:** turn the right knob.
+- **Scroll wheel:** rest the pointer over the Tuning or Volume knob and turn your mouse's scroll wheel or your trackball's ring to turn it.
 - **Station log:** tap the green ledger on the left of the top. Tap an entry to tune to it, strike one out with the x, or pen a new entry with its stream address and its home.
 - **Optics:** the small engraved brass plate under the programme window picks the view. Desktop and Tablet show the whole room (Tablet sits closer, with larger knobs to touch). E-ink is still black and white for e-paper readers: no glow, no rain, and the lamp warms in three steps. The set picks one from your screen and remembers your choice.
 
