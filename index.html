@@ -160,6 +160,7 @@ body.eink #progIris{display:none}
   <radialGradient id="throatG" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#000"/><stop offset=".7" stop-color="#0a0602"/><stop offset="1" stop-color="#3a2608"/></radialGradient>
   <linearGradient id="slatG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7a4a26"/><stop offset=".25" stop-color="#4a2a14"/><stop offset="1" stop-color="#1a0e06"/></linearGradient>
   <pattern id="cloth" width="4" height="4" patternUnits="userSpaceOnUse"><path d="M0 0L4 4M4 0L0 4" stroke="#e2bd62" stroke-width=".55" opacity=".85"/></pattern>
+  <radialGradient id="dialBackG" cx=".5" cy=".46" r=".6"><stop offset="0" stop-color="#fff4d6"/><stop offset=".65" stop-color="#ffdc9a"/><stop offset="1" stop-color="#f3b860"/></radialGradient>
   <radialGradient id="celluloid" cx=".45" cy=".4" r=".7"><stop offset="0" stop-color="#f6ecd0"/><stop offset=".8" stop-color="#e2d0a4"/><stop offset="1" stop-color="#b99f6a"/></radialGradient>
   <radialGradient id="amber" cx=".5" cy=".55" r=".6"><stop offset="0" stop-color="#ffd27a" stop-opacity=".9"/><stop offset=".7" stop-color="#f0962a" stop-opacity=".75"/><stop offset="1" stop-color="#a8500c" stop-opacity=".8"/></radialGradient>
   <radialGradient id="smoked" cx=".5" cy=".45" r=".65"><stop offset="0" stop-color="#3a2410"/><stop offset="1" stop-color="#0d0703"/></radialGradient>
@@ -507,9 +508,10 @@ body.eink #progIris{display:none}
   <circle cx="346" cy="640" r="120" fill="url(#celluloid)"/>
   <circle id="dialOff" cx="346" cy="640" r="120" fill="#000" opacity=".42"/>
   <circle id="dialAmber" cx="346" cy="640" r="120" fill="url(#amber)" opacity="0" style="mix-blend-mode:multiply"/>
+  <circle id="dialBack" cx="346" cy="640" r="120" fill="url(#dialBackG)" opacity="0"/>
   <g id="dTicks"></g>
   <g id="dLabels"></g>
-  <text x="346" y="732" text-anchor="middle" font-family="Poiret One, sans-serif" font-size="10" fill="#4a2a10" letter-spacing="2">KILOCYCLES</text>
+  <text x="346" y="733" text-anchor="middle" font-family="Poiret One, sans-serif" font-size="11.5" font-weight="700" fill="#3a1d08" letter-spacing="2.4">KILOCYCLES</text>
   <g id="ptr">
    <path d="M346 656 L344.6 640 L346 522 L347.4 640 Z" fill="url(#gild)" stroke="#5b3e0e" stroke-width=".4"/>
    <circle cx="346" cy="660" r="5" fill="url(#gild)"/>
@@ -1121,7 +1123,12 @@ function lampPaint(warm, lit){
  $('glow').style.opacity = (warm * .9 * night).toFixed(3);
  $('glow2').style.opacity = (warm * .55 * night).toFixed(3);
  $('dialOff').setAttribute('opacity', (.42 * (1 - lit)).toFixed(3));
- $('dialAmber').setAttribute('opacity', (lit * .75).toFixed(3));
+ /* the dial is lit from behind: its warm two-tone amber, a soft backlight, and the room's darkness doesn't fall on its glass */
+ $('dialAmber').setAttribute('opacity', (lit * .62).toFixed(3));   /* the two-tone: ivory at the middle, gold toward the rim */
+ $('dialBack').setAttribute('opacity', (lit * .22).toFixed(3));
+ if (STG) { const {ox, oy, sc, x0, y0} = STG, dx = ox + (346 - x0) * sc, dy = oy + (640 - y0) * sc, dr = 120 * sc, a = (1 - .85 * lit).toFixed(3),
+  m = `radial-gradient(circle at ${dx.toFixed(1)}px ${dy.toFixed(1)}px, rgba(0,0,0,${a}) ${(dr * .96).toFixed(1)}px, #000 ${dr.toFixed(1)}px)`;
+  $('shade').style.webkitMaskImage = m; $('shade').style.maskImage = m; }
  $('progAmber').setAttribute('opacity', (lit * .35).toFixed(3));
  $('progText').setAttribute('opacity', (.22 + lit * .78).toFixed(3));
 }
