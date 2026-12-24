@@ -4,7 +4,7 @@ A console radio from the hour after midnight, somewhere around 1928, kept and lo
 
 *Vibe-coded with Claude.*
 
-**Designed for landscape screens: desktop monitors and Android tablets held sideways.** Phones and e-paper readers get views of their own.
+**Designed for landscape screens: desktop monitors and Android tablets held sideways.** On a phone, turn it sideways and you get the tablet view. E-paper readers get a view of their own.
 
 A long walnut credenza with book-matched burl, ebony and hairline brass inlay. A round dial of cream celluloid that glows amber, a gilded sunburst speaker, three ebony knobs with mother-of-pearl in stepped brass collars, and a bronze Deco skyscraper stand in a little walnut alcove, holding up an opal glass lamp. It plays old-time radio drama (whodunits, suspense, noir, the uncanny) and records from the swing era.
 
@@ -20,7 +20,7 @@ The clock on the wall keeps your own time.
 - **Tuning:** turn the big centre knob (drag, scroll, or arrow keys); it is geared about three to one. For a quick move, drag the needle round the dial with a finger or the mouse.
 - **Volume:** turn the right knob.
 - **Station log:** tap the green ledger on the left of the top. Tap an entry to tune to it, strike one out with the x, or pen a new entry with its stream address and its home.
-- **Optics:** the small engraved brass plate under the programme window picks the view. Desktop and Tablet show the whole room (Tablet sits closer, with larger knobs to touch). Phone gathers the lamp, dial, programme window, speaker, knobs and ledger into a compact console that works upright or sideways. E-ink is still black and white for e-paper readers: no glow, no rain, and the lamp warms in three steps. The set picks one from your screen and remembers your choice.
+- **Optics:** the small engraved brass plate under the programme window picks the view. Desktop and Tablet show the whole room (Tablet sits closer, with larger knobs to touch). E-ink is still black and white for e-paper readers: no glow, no rain, and the lamp warms in three steps. The set picks one from your screen and remembers your choice.
 
 The wallpaper is an original late-twenties Art Deco pattern drawn in code.
 

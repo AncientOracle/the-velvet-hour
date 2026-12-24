@@ -13,7 +13,7 @@
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;height:100%;overflow:hidden;background:#0d0708;color:#f3e6c8;font:16px/1.4 "Cormorant Garamond",Georgia,serif}
 body{-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;touch-action:manipulation;overscroll-behavior:none;-webkit-text-size-adjust:100%}
-#phone,#stage{touch-action:none}
+#stage{touch-action:none}
 .sheet{touch-action:pan-y;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
 :root{--stripe:rgba(170,190,230,.12);--stripeA:.8;--wallLift:0;--rainA:1;--shade:.42;--warm:0;--lit:0}
 #room{position:fixed;inset:0;overflow:hidden}
@@ -37,7 +37,9 @@ body{-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:trans
 #blinds{position:fixed;inset:0;pointer-events:none;z-index:5;mix-blend-mode:screen;opacity:var(--stripeA);
  background:repeating-linear-gradient(168deg,transparent 0 36px,var(--stripe) 36px 64px);
  -webkit-mask-image:radial-gradient(ellipse 70% 90% at 74% 30%,#000 0,#000 25%,transparent 75%);mask-image:radial-gradient(ellipse 70% 90% at 74% 30%,#000 0,#000 25%,transparent 75%)}
-#hint{position:fixed;left:0;right:0;bottom:12px;text-align:center;font:15px "Poiret One",sans-serif;color:#d8c79c;z-index:6;display:none}
+#hint{position:fixed;left:50%;bottom:max(14px,env(safe-area-inset-bottom));transform:translateX(-50%);width:max-content;max-width:86vw;box-sizing:border-box;padding:10px 18px;text-align:center;font:15px/1.35 "Poiret One",sans-serif;letter-spacing:.04em;color:#f3e6c8;background:#120a05;border:1px solid #b8892e;outline:1px solid rgba(184,137,46,.45);outline-offset:3px;border-radius:3px;box-shadow:0 8px 24px rgba(0,0,0,.6);z-index:6;display:none;pointer-events:none}
+#hint b{display:block;font-weight:normal;font-size:12px;letter-spacing:.22em;color:#d9b25a;margin-bottom:2px}
+body.eink #hint{background:#fff;color:#000;border-color:#000;outline-color:#000;box-shadow:none}body.eink #hint b{color:#000}
 @media (orientation:portrait){#hint{display:block}}
 /* knobs and anything pressed: no selection, no tap flash, no drag ghost */
 .knob,.knob *,#book,#book *,#dial,#dial *,#opPlate,#opPlate *{cursor:pointer;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;touch-action:none}
@@ -108,21 +110,10 @@ body{-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:trans
 .ribbon{position:absolute;top:calc(100% - var(--pad));right:calc(var(--pad) + 4%);width:clamp(14px,2.6%,30px);aspect-ratio:.32;z-index:3;pointer-events:none;filter:drop-shadow(1px 3px 2px rgba(0,0,0,.55))}
 #penMsg{color:#a62a26;font-style:italic;min-height:var(--lh)}
 @media (max-width:700px),(max-height:520px) and (orientation:landscape){.book{--pad:12px;width:94vw;height:90vh;aspect-ratio:auto;padding:12px;grid-template-columns:1fr;grid-template-rows:1fr 1fr;gap:8px}.page.left,.page.right{border-radius:4px}.page{--fs:14px}.sheet{padding:var(--lh) 6% var(--lh) 7%}}
+/* a phone held sideways keeps the ledger open flat, two pages side by side, each scrolling on its own */
+@media (max-height:520px) and (orientation:landscape) and (min-width:701px){.book{grid-template-columns:1.4fr 1fr;grid-template-rows:minmax(0,1fr);gap:0;height:92vh;height:92dvh}.page.left{border-radius:4px 0 0 4px}.page.right{border-radius:0 4px 4px 0}.page{--fs:13px}.imprint{width:72%;max-width:230px}}
 @media (prefers-reduced-motion:reduce){.drop,.wisp,.ember{animation:none}.wisp{opacity:.6}}
-/* ---- views: desktop and tablet show the room; phone shows a compact console; E-ink is still black and white ---- */
-#phone{position:fixed;inset:0;z-index:2;display:none;padding:max(10px,env(safe-area-inset-top)) 10px max(10px,env(safe-area-inset-bottom));align-items:center;justify-items:center}
-body.phone #phone{display:grid}
-body.phone #stage,body.phone #floor,body.phone #hint{display:none}
-#pc{width:100%;height:100%;max-width:560px;display:grid;gap:6px;padding:10px;border-radius:10px;
- background:linear-gradient(180deg,rgba(255,220,170,.08),rgba(0,0,0,.35)),radial-gradient(ellipse at 30% 20%,#7a4a26,#4a2a14 55%,#24130a);
- border:6px solid #0b0806;box-shadow:0 0 0 1px #d9b25a inset,0 20px 50px rgba(0,0,0,.7);
- grid-template-columns:1fr 1fr;grid-template-rows:minmax(0,1.35fr) minmax(0,1fr) minmax(0,.75fr) auto auto;
- grid-template-areas:"lamp lamp" "dial prog" "spk spk" "knobs knobs" "book book"}
-@media (orientation:landscape){#pc{max-width:none;grid-template-columns:1fr 1.1fr 1fr;grid-template-rows:minmax(0,1fr) auto;grid-template-areas:"dial lamp prog" "book knobs spk"}}
-#pc svg{width:100%;height:100%;min-height:0;overflow:visible}
-#pLamp{grid-area:lamp}#pDial{grid-area:dial}#pProg{grid-area:prog}#pSpk{grid-area:spk}#pKnobs{grid-area:knobs;height:84px}
-#pFoot{grid-area:book;display:flex;align-items:center;gap:8px;min-height:0}#pc #pBook{flex:1;height:64px;width:auto}
-@media (orientation:landscape){#pKnobs{height:70px}#pc #pBook{height:48px}#pSpk{height:70px}}
+/* ---- views: desktop and tablet show the room; E-ink is still black and white ---- */
 #optics{position:fixed;inset:0;z-index:12;pointer-events:none;font:14px "Poiret One",sans-serif}
 #opMenu{pointer-events:auto;position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(290px,88vw);max-height:84vh;overflow:auto;-webkit-overflow-scrolling:touch;padding:8px;background:#120a05;border:1px solid #b8892e;border-radius:6px;box-shadow:0 10px 30px rgba(0,0,0,.6)}
 #opMenu p{margin:6px 6px 4px;color:#b8a070;font-size:12px}
@@ -130,15 +121,13 @@ body.phone #stage,body.phone #floor,body.phone #hint{display:none}
 #opMenu button[aria-pressed=true]{background:rgba(217,178,90,.18);color:#ffe7a6}
 #opMenu button:focus-visible{outline:2px solid #ffe7a6}
 #opPlate:focus-visible rect:nth-child(2){stroke:#ffe7a6;stroke-width:2}
-body.phone #opPlate{transform-box:fill-box;transform-origin:50% 60%;transform:scale(1.45)}
 /* E-ink: no glow, no rain, no motion, high-contrast greys */
 body.eink #shade,body.eink #blinds,body.eink #glow,body.eink #glow2,body.eink #window,body.eink #smoke,body.eink #hS,body.eink .burl{display:none}
 body.eink .drop,body.eink .wisp,body.eink .ember{animation:none}
-body.eink #stage,body.eink #phone{filter:grayscale(1) contrast(1.35)}
+body.eink #stage{filter:grayscale(1) contrast(1.35)}
 body.eink .woodbase{fill:#cfcfcf}
 body.eink #wall::after{display:none}
 body.eink #floor{background:#fff;border-top-color:#000;box-shadow:none}
-body.eink #pc{background:#e6e6e6;border-color:#000;box-shadow:0 0 0 1px #000 inset}
 body.eink #opMenu{background:#fff;color:#000;border-color:#000;box-shadow:none}
 body.eink #opMenu button{color:#000}body.eink #opMenu button[aria-pressed=true]{background:#000;color:#fff}body.eink #opMenu p{color:#444}
 body.eink .book{filter:grayscale(1) contrast(1.2)}
@@ -568,26 +557,17 @@ body.eink #progIris{display:none}
 </svg>
 </div>
 
-<div id="phone"><div id="pc">
- <svg id="pLamp" viewBox="620 0 360 452" aria-label="Lamp"></svg>
- <svg id="pDial" viewBox="204 498 284 284"></svg>
- <svg id="pProg" viewBox="1112 498 284 318"></svg>
- <svg id="pSpk" viewBox="676 502 248 248"></svg>
- <svg id="pKnobs" viewBox="560 722 468 132"></svg>
- <div id="pFoot"><svg id="pBook" viewBox="198 380 476 74"></svg></div>
-</div></div>
 
 <div id="shade"></div>
 <div id="glow2"></div>
 <div id="blinds"></div>
-<div id="hint">Built for landscape. Turn your tablet sideways.</div>
+<div id="hint"><b>THE VELVET HOUR</b>Built for landscape. <span id="hintDev">Turn your tablet sideways.</span></div>
 <div id="optics">
  <div id="opMenu" hidden role="dialog" aria-label="Optics">
   <p>View</p>
   <button type="button" data-view="auto">Choose for me</button>
   <button type="button" data-view="desktop">Desktop</button>
   <button type="button" data-view="tablet">Tablet</button>
-  <button type="button" data-view="phone">Phone</button>
   <button type="button" data-view="eink">E-ink</button>
   <p>Wallpaper (preview only, pick one)</p>
   <button type="button" data-wp="arches">Copper arches on black</button>
@@ -693,41 +673,30 @@ let kc = isFinite(saved.kc) ? +saved.kc : SEED[0].kc, vol = isFinite(saved.vol) 
 let on = false, current = null, warm = 0, lit = 0, tuneAngle = 0;
 const au = $('au');
 
-/* ---------- views: desktop and tablet show the room, phone a compact console, E-ink in still greys ---------- */
+/* ---------- views: desktop and tablet show the room, E-ink in still greys; phones use the tablet view ---------- */
 const VB = {desktop:[70, 0, 1460, 900], tablet:[120, 0, 1360, 890]};
 let view = 'desktop', shape = 'desktop';
 const isEink = () => document.body.classList.contains('eink');
-function shapeFor(){ const w = innerWidth, h = innerHeight; if (w < h || w < 760 || h < 430) return 'phone'; return matchMedia('(pointer: coarse)').matches ? 'tablet' : 'desktop'; }
+function shapeFor(){ const w = innerWidth, h = innerHeight; if (w < h || w < 760 || h < 430) return 'tablet'; return matchMedia('(pointer: coarse)').matches ? 'tablet' : 'desktop'; }
 function autoView(){ return matchMedia('(monochrome)').matches || matchMedia('(update: slow)').matches ? 'eink' : shapeFor(); }
-/* the phone console shows the same parts, moved into its own panels, so every knob keeps working */
-const MOVE = [['halo', 'pLamp'], ['crown', 'pLamp'], ['figure', 'pLamp'], ['dial', 'pDial'], ['prog', 'pProg'], ['speaker', 'pSpk'], ['knobs', 'pKnobs'], ['book', 'pBook']];
-const marks = MOVE.map(([id]) => { const el = $(id), m = document.createComment(id); el.parentNode.insertBefore(m, el); return m; });
-let docked = false;
-function dock(toPhone){
- if (toPhone === docked) return; docked = toPhone;
- MOVE.forEach(([id, panel], i) => { const el = $(id); if (toPhone) $(panel).appendChild(el); else marks[i].parentNode.insertBefore(el, marks[i].nextSibling); });
-}
 function applyView(){
- const pick = store.get(K.view, 'auto');
+ let pick = store.get(K.view, 'auto'); if (!['auto', 'desktop', 'tablet', 'eink'].includes(pick)) { pick = 'auto'; store.set(K.view, pick); }
  view = pick === 'auto' ? autoView() : pick;
  shape = view === 'eink' ? shapeFor() : view;
  document.body.classList.toggle('eink', view === 'eink');
- document.body.classList.toggle('phone', shape === 'phone');
- dock(shape === 'phone');
- if (shape !== 'phone') ['wood', 'fx'].forEach(id => $(id).setAttribute('viewBox', VB[shape].join(' ')));
+ ['wood', 'fx'].forEach(id => $(id).setAttribute('viewBox', VB[shape].join(' ')));
  document.querySelectorAll('#opMenu [data-view]').forEach(b => b.setAttribute('aria-pressed', b.dataset.view === pick));
- const NAMES = {desktop: 'Desktop', tablet: 'Tablet', phone: 'Phone', eink: 'E-ink'};
+ const NAMES = {desktop: 'Desktop', tablet: 'Tablet', eink: 'E-ink'};
+ $('hintDev').textContent = Math.min(screen.width, screen.height) < 600 ? 'Turn your phone sideways.' : 'Turn your tablet sideways.';
  document.querySelector('#opMenu [data-view=auto]').textContent = `Choose for me (${NAMES[autoView()]})`;
  wallpaper(); layout(); lastLamp = ''; lastHands = ''; if (typeof lampLight === 'function' && started) { lampLight(); clock(); programme(); }
 }
 function layout(){
  const vw = innerWidth, vh = innerHeight;
- if (shape !== 'phone') {
-  const [x0, y0, w, h] = VB[shape], sc = Math.min(vw / w, vh / h);
-  const ox = (vw - w * sc) / 2, oy = Math.max(0, (vh - h * sc) / 2), st = $('stage').style;
-  st.width = w + 'px'; st.height = h + 'px'; st.transform = `translate(${ox}px,${oy}px) scale(${sc})`;
-  $('floor').style.top = (oy + (872 - y0) * sc) + 'px';
- }
+ const [x0, y0, w, h] = VB[shape], sc = Math.min(vw / w, vh / h);
+ const ox = (vw - w * sc) / 2, oy = Math.max(0, (vh - h * sc) / 2), st = $('stage').style;
+ st.width = w + 'px'; st.height = h + 'px'; st.transform = `translate(${ox}px,${oy}px) scale(${sc})`;
+ $('floor').style.top = (oy + (872 - y0) * sc) + 'px';
  placeGlow();
 }
 /* the lamp's light on the wall follows the disc wherever the view puts it */
