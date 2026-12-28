@@ -135,6 +135,31 @@ body.eink #hint{background:#fff;color:#000;border-color:#000;outline-color:#000;
 #opMenu button[aria-pressed=true]{background:rgba(217,178,90,.18);color:#ffe7a6}
 #opMenu button:focus-visible{outline:2px solid #ffe7a6}
 #opPlate:focus-visible rect:nth-child(2){stroke:#ffe7a6;stroke-width:2}
+/* the framed map on the wall: black lacquer frame, gilt bead, an old map in sepia under glass */
+#wallMap{pointer-events:none}#wallMap .mFrame{fill:#0d0907;stroke:#000;stroke-width:1}#wallMap .mFrameHi{fill:none;stroke:#3a2c22;stroke-width:1.2;opacity:.8}
+#wallMap .mBead{fill:none;stroke:url(#gild);stroke-width:1.6}#wallMap .mCord{fill:none;stroke:#2a1a0e;stroke-width:1.1;opacity:.9}#wallMap .mHook{fill:url(#gild);stroke:#4a300c;stroke-width:.5}
+#wallMap .mSea{fill:url(#mSea)}#wallMap .mLand{fill:#b89b62;stroke:#6e4f18;stroke-width:.5}#wallMap .mGrat{stroke:rgba(90,60,20,.25);stroke-width:.4;fill:none}
+#wallMap .mBar{fill:#2a1a08}#wallMap .mBar.alt{fill:#efe2bf}#wallMap .mGlass{fill:#fff;opacity:.05;pointer-events:none}
+#wallMap .mNight{fill:#16193a;opacity:.3;pointer-events:none}
+#wallMap .rose .rring{fill:none;stroke:#6e4f18;stroke-width:.4;stroke-opacity:.8}#wallMap .rose .rdark{fill:#6e4f18}#wallMap .rose .rlight{fill:#d9c48e;stroke:#6e4f18;stroke-width:.3}#wallMap .rose .rn{font:700 5px 'Cormorant SC',serif;fill:#6e4f18;text-anchor:middle}
+#wallMap .mLamp{fill:#7a5a2a;opacity:.4;transition:opacity 2s,fill 2s}
+#wallMap .mLamp.lit{fill:#ffd88a;opacity:1;filter:drop-shadow(0 0 1.3px #ffb347) drop-shadow(0 0 3px rgba(255,150,40,.85));animation:mFlicker 3.2s ease-in-out infinite}
+#wallMap .mLamp.tuned{fill:#ffefc0;stroke:#a62a26;stroke-width:.5;opacity:1}
+@keyframes mFlicker{0%,100%{opacity:1}40%{opacity:.8}55%{opacity:.95}72%{opacity:.76}}
+#wallMap .dragons{font:400 10.6px 'Parisienne',cursive;fill:#6b4420;opacity:.62;text-anchor:middle;letter-spacing:.1px;transition:fill 2s,opacity 2s,filter 2s}
+#wallMap #mLore.dusk .dragons{fill:#ffc93c;stroke:#5a2e02;stroke-width:.42px;paint-order:stroke;opacity:1;filter:drop-shadow(0 0 1.2px rgba(255,205,90,1)) drop-shadow(0 0 3.5px rgba(255,160,30,.95))}
+#wallMap .serpent .sbody{fill:#b08a4e;stroke:#3a1e08;stroke-width:.6;stroke-linejoin:round}#wallMap .serpent .screst,#wallMap .serpent .shatch{fill:none;stroke:#3a1e08;stroke-width:.45;stroke-linejoin:round}#wallMap .serpent .swater{fill:none;stroke:#4a2a10;stroke-width:.4;opacity:.8}#wallMap .serpent .seye{fill:#2a1606}
+#wallMap .srise{transform:translateY(14px);transition:transform .5s cubic-bezier(.6,0,.95,.45)}#wallMap .srise.up{transform:none;transition:transform 1.7s cubic-bezier(.2,.75,.35,1.12)}
+#wallMap .srip{fill:none;stroke:#4a2a10;stroke-width:.35;opacity:0;transform-box:fill-box;transform-origin:center}
+#wallMap #mShip,#wallMap #mBalloon{visibility:hidden}#wallMap #mShip.fly,#wallMap #mBalloon.fly{visibility:visible}
+#wallMap #mShip .env{fill:url(#mShipEnv);stroke:#5a3a14;stroke-width:.5}#wallMap #mShip .gore{fill:none;stroke:#5a3a14;stroke-opacity:.35;stroke-width:.35}
+#wallMap #mShip .brass{fill:#c9a24a;stroke:#6e4f18;stroke-width:.3}#wallMap #mShip .fin{fill:#8a5a24;stroke:#4a2a10;stroke-width:.3}
+#wallMap #mShip .gond{fill:#5a3214;stroke:#2a1608;stroke-width:.3}#wallMap #mShip .win{fill:#ffd88a}#wallMap #mShip .rig{stroke:#4a2a10;stroke-width:.25;fill:none}
+#wallMap #mBalloon .benv{fill:url(#mBalEnv);stroke:#5a1a0c;stroke-width:.3}#wallMap #mBalloon .bstripe{fill:#f3e6c4;opacity:.92}
+#wallMap #mBalloon .brope{stroke:#4a2a10;stroke-width:.18;fill:none}#wallMap #mBalloon .bbask{fill:#8a5a24;stroke:#3a1e08;stroke-width:.22}
+#wallMap #mBalloon .bpop{fill:#fffaf0;stroke:rgba(110,80,40,.4);stroke-width:.25;opacity:0}#wallMap #mBalloon .bscrap{fill:#c8402a;stroke:#5a1a0c;stroke-width:.15;opacity:0}#wallMap #mBalloon .bsmoke{fill:#fffaf0;stroke:rgba(110,80,40,.35);stroke-width:.2;opacity:0}
+body.eink #wallMap #mShip,body.eink #wallMap #mBalloon{display:none}
+body.eink #wallMap .mLamp.lit{animation:none;filter:none;fill:#fff;stroke:#000;stroke-width:.5}body.eink #wallMap .srip{display:none}body.eink #wallMap .mNight{opacity:.15}
 /* E-ink: no glow, no rain, no motion, high-contrast greys */
 body.eink #shade,body.eink .beams,body.eink #glow,body.eink #glow2,body.eink #window,body.eink #smoke,body.eink #hS,body.eink .burl{display:none}
 body.eink .drop,body.eink .wisp,body.eink .ember{animation:none}
@@ -198,6 +223,7 @@ body.eink #progIris{display:none}
    <feColorMatrix in="t" type="matrix" values="0.7 0 0 0 0.14  0.4 0 0 0 0.07  0.16 0 0 0 0.03  0 0 0 0 1"/>
   </filter>
   <filter id="blur2" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2"/></filter>
+  <radialGradient id="chimeGrad"><stop offset=".55" stop-color="#ffb347" stop-opacity=".95"/><stop offset=".8" stop-color="#ff9a2a" stop-opacity=".45"/><stop offset="1" stop-color="#ff8a1a" stop-opacity="0"/></radialGradient>
   <filter id="blur4" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="4"/></filter>
   <filter id="soft10" x="-20%" y="-200%" width="140%" height="500%"><feGaussianBlur stdDeviation="10"/></filter>
   <filter id="etchGlow" x="-30%" y="-60%" width="160%" height="220%"><feGaussianBlur in="SourceAlpha" stdDeviation="2.2" result="a"/><feFlood flood-color="#ffb43a" flood-opacity=".85"/><feComposite in2="a" operator="in" result="g"/><feMerge><feMergeNode in="g"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
@@ -233,6 +259,7 @@ body.eink #progIris{display:none}
   <clipPath id="irisClip"><circle cx="1254" cy="640" r="120.5"/></clipPath>
   <linearGradient id="irisBlade" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5a3e14"/><stop offset=".45" stop-color="#b8892e"/><stop offset=".55" stop-color="#d9b25a"/><stop offset="1" stop-color="#3a2608"/></linearGradient>
   <clipPath id="progClip"><rect x="1175" y="640" width="158" height="30"/></clipPath>
+  <clipPath id="tapeClip"><rect x="1186" y="704" width="136" height="16"/></clipPath>
   <clipPath id="crownClip"><path d="M690 402 L690 290 A110 110 0 0 1 910 290 L910 402 Z M676 448 L676 420 Q676 402 696 402 L904 402 Q924 402 924 420 L924 448 Z"/></clipPath>
   <radialGradient id="recess" cx="800" cy="300" r="120" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#2a160c"/><stop offset=".7" stop-color="#120905"/><stop offset="1" stop-color="#050302"/></radialGradient>
   <radialGradient id="lipArc" cx="800" cy="290" r="110" gradientUnits="userSpaceOnUse"><stop offset=".78" stop-color="#000" stop-opacity=".55"/><stop offset=".86" stop-color="#ffe2b0" stop-opacity=".22"/><stop offset=".92" stop-color="#fff" stop-opacity=".1"/><stop offset="1" stop-color="#000" stop-opacity=".6"/></radialGradient>
@@ -324,6 +351,8 @@ body.eink #progIris{display:none}
 
  <!-- the wall clock: gilded sunburst rim, cream face, bold Deco numerals, moon phase above the six -->
  <g id="clock"></g>
+ <!-- the framed world map on the wall to the left: drawn by the script -->
+ <g id="wallMap"></g>
 
  <!-- the bronze skyscraper stand on a marble plinth -->
  <g id="figure" transform="translate(0 -44)">
@@ -550,7 +579,9 @@ body.eink #progIris{display:none}
    <path d="M1204 638 H1304" stroke="#ffcf7a" stroke-width=".6" opacity=".5"/>
    <g clip-path="url(#progClip)"><text id="pNow" x="1254" y="660" font-family="Cormorant Garamond, serif" font-style="italic" font-size="15"></text></g>
    <text id="pGenre" x="1254" y="690" font-family="Cormorant Garamond, serif" font-size="13" opacity=".8"></text>
-   <text id="pFreq" x="1254" y="716" font-family="Poiret One, sans-serif" font-size="12" opacity=".75"></text>
+   <!-- a little ticker tape of paper along the foot of the window: what the station says is playing, when it says -->
+   <g id="pTape" style="display:none"><rect x="1182" y="704" width="144" height="16" rx="1.2" fill="#efe2bf" opacity=".92"/><rect x="1182" y="704" width="144" height="16" rx="1.2" fill="none" stroke="#8a6324" stroke-width=".6"/>
+    <g clip-path="url(#tapeClip)"><text id="pTick" x="1254" y="716" font-family="Cormorant Garamond, serif" font-size="12" font-style="italic" fill="#3a2410" stroke="none"></text></g></g>
   </g>
   <g id="progIris" clip-path="url(#irisClip)"></g>
   <ellipse cx="1208" cy="580" rx="56" ry="26" fill="#fff" opacity=".07" transform="rotate(-35 1208 580)"/>
@@ -1146,7 +1177,7 @@ async function fetchMeta(s){
 }
 
 /* ---------- the programme window and the ledger's right page ---------- */
-let marquee = 0, nowW = 0;
+let marquee = 0, nowW = 0, tickX = 0, tickW = 0;
 function fitText(el, max, size){ el.setAttribute('font-size', size); const w = el.getComputedTextLength(); if (w > max) el.setAttribute('font-size', (size * max / w).toFixed(1)); }
 function programme(){
  const s = current, n = nearest();
@@ -1157,12 +1188,16 @@ function programme(){
  $('pGenre').textContent = s ? s.genre : '';
  fitText($('pGenre'), 190, 13);
  const preview = /claude|anthropic/i.test(location.hostname);
- const nowTxt = !s ? '' : failed === s.url ? (preview ? 'Look-only preview: sound plays in the full set' : 'No signal from this station just now') : song || 'On the air';
+ const nowTxt = !s ? '' : failed === s.url ? (preview ? 'Look-only preview: sound plays in the full set' : 'No signal from this station just now') : 'On the air';
  if ($('pNow').dataset.full !== nowTxt) {
   const el = $('pNow'); el.dataset.full = nowTxt; el.textContent = nowTxt; marquee = 0; nowW = el.getComputedTextLength();
   if (isEink() && nowW > 158) { let t = nowTxt; while (t.length > 4 && el.getComputedTextLength() > 150) { t = t.slice(0, -2); el.textContent = t.trimEnd() + '\u2026'; } nowW = 0; }
  }
- $('pFreq').textContent = on ? `${Math.round(kc)} kc` : '';
+ /* the ticker tape: the title the station announces, or a quiet note that it doesn't */
+ const tick = s && failed !== s.url ? 'Now playing \u00b7 ' + (song || 'not announced by the station') : '';
+ $('pTape').style.display = tick ? '' : 'none';
+ if ($('pTick').dataset.full !== tick) { const el = $('pTick'); el.dataset.full = tick; el.textContent = tick; tickX = 0; tickW = tick ? el.getComputedTextLength() : 0;
+  if (tickW <= 136 || isEink()) { el.setAttribute('text-anchor', 'middle'); el.setAttribute('x', '1254'); if (isEink() && tickW > 136) { let t = tick; while (t.length > 4 && el.getComputedTextLength() > 130) { t = t.slice(0, -2); el.textContent = t.trimEnd() + '\u2026'; } } tickW = 0; } }
 }
 
 /* ---------- the opal lamp, the dial light, the bar: one quiet clock ---------- */
@@ -1222,6 +1257,7 @@ function frame(t){
  if (warm !== w0 || lit !== l0) lampLight();
  rise = on ? Math.min(1, riseFrom + since / TOWER.up) : Math.max(0, riseFrom - since / TOWER.down);
  towerDraw(rise);
+ if (tickW > 136 && current && !isEink()) { tickX -= dt * 22; if (tickX < -tickW - 24) tickX = 140; $('pTick').setAttribute('text-anchor', 'start'); $('pTick').setAttribute('x', (1188 + tickX).toFixed(1)); }
  if (nowW > 158 && current && !isEink()) { marquee -= dt * 26; if (marquee < -nowW - 30) marquee = 160; $('pNow').setAttribute('text-anchor', 'start'); $('pNow').setAttribute('x', (1176 + marquee).toFixed(1)); }
  else { $('pNow').setAttribute('text-anchor', 'middle'); $('pNow').setAttribute('x', 1254); }
  clock(); irisStep(t);
@@ -1350,6 +1386,7 @@ function drawRows(){
  blotN = 0;
  $('rows').innerHTML = stations.map((s, i) => `<tr class="row${s === current ? ' cur' : ''}${s.struck ? ' struck' : ''}" data-i="${i}"><td class="n"><i class="lz" aria-hidden="true"></i></td><td title="${esc(s.name)}">${esc(s.bill || s.name)}${blot(s.name)}</td><td>${esc(home(s))}</td><td class="kc">${s.kc}</td><td><button class="x" type="button" data-x="${i}" title="${s.struck ? 'Restore' : 'Strike out'}" aria-label="${s.struck ? 'Restore' : 'Strike out'} ${esc(s.name)}">${s.struck ? '&#8634;' : '&times;'}</button></td></tr>`).join('');
  $('restore').hidden = !stations.some(s => s.struck);
+ if (window.wallMap) wallMap();   /* the map's lamps follow the log, and the tuned station's lamp burns brighter */
 }
 $('rows').addEventListener('click', e => {
  const x = e.target.closest('[data-x]');
@@ -1390,7 +1427,7 @@ $('penForm').addEventListener('submit', e => {   /* the form has its own id: the
 /* ---------- the wall clock: the listener's own local time, with the real phase of the moon ---------- */
 const CK = CLOCK_AT;
 {
- const [cx, cy] = CK; let g = `<circle cx="${cx - 6}" cy="${cy + 6}" r="100" fill="#000" opacity=".55" filter="url(#blur4)"/>`;   /* its close shadow falls away from the window, like the beams' */
+ const [cx, cy] = CK; let g = `<circle id="chimeGlow" cx="${cx}" cy="${cy}" r="124" fill="url(#chimeGrad)" opacity="0"/><circle cx="${cx - 6}" cy="${cy + 6}" r="100" fill="#000" opacity=".55" filter="url(#blur4)"/>`;   /* its close shadow falls away from the window, like the beams' */
  for (let i = 0; i < 48; i++) {                                     /* the sunburst rim */
   const a = i * 7.5, long = i % 2 === 0, R = long ? 104 : 96, w = long ? 2.6 : 1.8;
   const [x1, y1] = pt(cx, cy, 79, a - w), [x2, y2] = pt(cx, cy, R, a), [x3, y3] = pt(cx, cy, 79, a + w);
@@ -1429,6 +1466,16 @@ const CK = CLOCK_AT;
   <circle r="4.5" fill="url(#gild)"/><circle r="1.6" fill="#b3121d"/></g>
   <ellipse cx="${cx - 26}" cy="${cy - 34}" rx="34" ry="14" fill="#fff" opacity=".1" transform="rotate(-35 ${cx - 26} ${cy - 34})"/>`;
  $('clock').innerHTML = g;
+}
+/* the clock's silent chime: on the hour a warm orange-gold glow swells behind it once for each hour, like the strokes of a bell */
+{
+ let rung = '';
+ window.chime = (n = ((new Date().getHours() + 11) % 12) + 1) => {
+  const el = $('chimeGlow'); if (!el || !el.animate || isEink()) return;
+  const k = [{opacity: 0}]; for (let i = 0; i < n; i++) k.push({opacity: .85, offset: (i + .35) / n}, {opacity: .08, offset: (i + 1) / n});
+  k[k.length - 1].opacity = 0; el.animate(k, {duration: n * 1600, easing: 'ease-in-out'});
+ };
+ setInterval(() => { const d = new Date(), b = d.getHours() + ':' + d.getDate(); if (d.getMinutes() === 0 && d.getSeconds() < 3 && b !== rung) { rung = b; chime(); } }, 1000);
 }
 /* hand angles from the device clock: the hour hand creeps through the hour, the seconds hand sweeps */
 function handAngles(d){
@@ -1524,7 +1571,170 @@ function bakeGrain(){
 
 /* ---------- start ---------- */
 applyView(); started = true;
-moon(); clock(); drawDial(); setVolUI(); pilotLight(); rotor('pwr').style.transform = 'rotate(-50deg)'; light(); bar(); update(false);
+
+/* ---------- the framed map on the wall: an old world map under glass, in a plain black frame with a gilt bead. The night
+   side of the earth slides across it through the day, and every station in the log has a little lamp at its home that
+   lights when it is dark there; the station on the dial burns brighter. Taken from the sister set's terrestrial map ---------- */
+{
+ const CT = {};
+ 'AR Argentina -34 -64|AU Australia -25 134|AT Austria 47.5 14.5|BE Belgium 50.6 4.6|BR Brazil -10 -52|BG Bulgaria 42.7 25.3|CA Canada 56 -100|CL Chile -33 -71|CN China 35 103|CO Colombia 4 -73|HR Croatia 45.2 15.5|CU Cuba 21.5 -79|CZ Czechia 49.8 15.5|DK Denmark 56 10|EG Egypt 26.8 30.8|EE Estonia 58.6 25|FI Finland 64 26|FR France 46.6 2.3|DE Germany 51 10|GR Greece 39 22|HK Hong Kong 22.3 114.2|HU Hungary 47.1 19.5|IS Iceland 65 -18|IN India 22 79|ID Indonesia -2 118|IE Ireland 53.2 -8|IL Israel 31.4 35|IT Italy 42.8 12.5|JM Jamaica 18.1 -77.3|JP Japan 36.2 138.3|KE Kenya 0 38|KR South Korea 36 128|LV Latvia 56.9 24.6|LT Lithuania 55.2 23.9|LU Luxembourg 49.8 6.1|MY Malaysia 4.2 102|MX Mexico 23.6 -102.5|MA Morocco 31.8 -7.1|NL Netherlands 52.1 5.3|NZ New Zealand -41 174|NG Nigeria 9 8|NO Norway 61 9|PE Peru -9 -75|PH Philippines 12.9 121.8|PL Poland 52 19|PT Portugal 39.6 -8|RO Romania 45.9 25|RU Russia 61 100|RS Serbia 44 20.9|SG Singapore 1.35 103.8|SK Slovakia 48.7 19.7|SI Slovenia 46.1 14.9|ZA South Africa -29 24|ES Spain 40.4 -3.7|SE Sweden 62 15|CH Switzerland 46.8 8.2|TW Taiwan 23.7 121|TH Thailand 15.9 100.9|TR Turkey 39 35|UA Ukraine 49 32|AE Emirates 24 54|GB United Kingdom 54 -2|US United States 39.8 -98.6|UY Uruguay -32.5 -55.8|VE Venezuela 7 -66|VN Vietnam 16 107.8|PK Pakistan 30 70|BD Bangladesh 23.7 90.3|SA Saudi Arabia 24 45|TN Tunisia 34 9|GH Ghana 7.9 -1|ET Ethiopia 9 40|SN Senegal 14.5 -14.5|DZ Algeria 28 2|EC Ecuador -1.8 -78|BO Bolivia -16.3 -63.6|PY Paraguay -23.4 -58.4|CR Costa Rica 9.7 -84|PA Panama 8.5 -80|PR Puerto Rico 18.2 -66.5|DO Dominican Rep 18.7 -70.2|GT Guatemala 15.8 -90.2|MT Malta 35.9 14.4|CY Cyprus 35 33|GE Georgia 42.3 43.4|AM Armenia 40 45|KZ Kazakhstan 48 67|MN Mongolia 46.9 103.8|NP Nepal 28.4 84|LK Sri Lanka 7.9 80.8'
+  .split('|').forEach(r => { const m = r.match(/^(\w\w) (.+) (-?[\d.]+) (-?[\d.]+)$/); CT[m[1]] = {name: m[2], lat: +m[3], lon: +m[4]}; });
+ const ALIAS = {england:'GB',scotland:'GB',wales:'GB','great britain':'GB',uk:'GB','united kingdom of great britain and northern ireland':'GB',usa:'US',america:'US','united states of america':'US','russian federation':'RU','korea republic of':'KR','republic of korea':'KR',korea:'KR',holland:'NL','czech republic':'CZ',turkiye:'TR','viet nam':'VN','united arab emirates':'AE','dominican republic':'DO'};
+ const key = t => String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z ]/g,' ').replace(/\s+/g,' ').trim().replace(/^the /,'');
+ function place(name){
+  const k = key(name); if (!k) return null;
+  if (/^[a-z]{2}$/.test(k) && CT[k.toUpperCase()]) return CT[k.toUpperCase()];
+  if (ALIAS[k]) return CT[ALIAS[k]];
+  return Object.values(CT).find(c => key(c.name) === k) || null;
+ }
+ const USST = {};
+ 'Alabama 32.8 -86.8|Alaska 64 -150|Arizona 34.3 -111.7|Arkansas 34.9 -92.4|California 36.6 -119.6|Colorado 39 -105.5|Connecticut 41.6 -72.7|Delaware 39 -75.5|Florida 28.6 -82.4|Georgia 32.7 -83.4|Hawaii 20.8 -156.3|Idaho 44.4 -114.6|Illinois 40 -89.2|Indiana 39.9 -86.3|Iowa 42 -93.5|Kansas 38.5 -98.4|Kentucky 37.5 -85.3|Louisiana 31 -92|Maine 45.4 -69.2|Maryland 39 -76.8|Massachusetts 42.3 -71.8|Michigan 44.3 -85.4|Minnesota 46.3 -94.3|Mississippi 32.7 -89.7|Missouri 38.4 -92.5|Montana 47 -109.6|Nebraska 41.5 -99.8|Nevada 39.3 -116.6|New Hampshire 43.7 -71.6|New Jersey 40.2 -74.7|New Mexico 34.4 -106.1|New York 42.9 -75.5|North Carolina 35.5 -79.4|North Dakota 47.5 -100.5|Ohio 40.3 -82.8|Oklahoma 35.6 -97.5|Oregon 43.9 -120.6|Pennsylvania 40.9 -77.8|Rhode Island 41.7 -71.5|South Carolina 33.9 -80.9|South Dakota 44.4 -100.2|Tennessee 35.9 -86.4|Texas 31.5 -99.3|Utah 39.3 -111.7|Vermont 44.1 -72.7|Virginia 37.5 -78.9|Washington 47.4 -120.5|West Virginia 38.6 -80.6|Wisconsin 44.6 -89.9|Wyoming 43 -107.5|District of Columbia 38.9 -77'
+  .split('|').forEach(r => { const m = r.match(/^(.+) (-?[\d.]+) (-?[\d.]+)$/); USST[key(m[1])] = {lat: +m[2], lon: +m[3]}; });
+ const LAND = [
+  '-168,65 -140,70 -95,72 -80,63 -60,55 -55,48 -70,43 -75,35 -81,25 -97,26 -97,18 -87,15 -78,8 -83,9 -92,15 -105,20 -112,30 -118,34 -124,40 -125,49 -135,58 -150,60 -165,60',
+  '-50,60 -42,60 -20,70 -18,80 -40,83 -60,80 -72,77 -55,70',
+  '-78,8 -60,10 -50,0 -35,-5 -38,-13 -48,-25 -58,-35 -65,-42 -68,-55 -73,-50 -72,-35 -71,-18 -81,-5 -80,0',
+  '-10,36 -9,43 -2,44 -5,48 2,51 8,54 10,57 5,60 10,64 20,70 30,70 40,67 60,70 80,73 110,77 140,72 170,70 180,66 160,60 140,55 135,43 128,35 121,30 120,22 108,20 105,10 100,13 98,8 100,3 95,16 90,22 80,15 77,8 72,20 66,25 57,25 56,26 60,22 57,18 52,15 44,13 48,30 36,36 28,41 26,38 22,37 20,40 13,45 12,42 16,38 10,44 3,43 -5,36',
+  '-17,15 -17,21 -10,30 -6,35 10,37 20,32 32,31 34,28 43,12 51,11 40,-5 40,-15 33,-26 20,-35 17,-29 12,-17 13,-5 9,4 -8,5 -15,10',
+  '114,-22 122,-18 130,-12 137,-12 142,-11 146,-19 153,-28 150,-37 140,-38 132,-32 116,-35 114,-26',
+  '-5,50 1,51 2,53 -2,56 -3,58.5 -6,58 -5,55 -3,54 -4.5,52',
+  '130,31 135,34 140,36 142,40 141,45 139,42 136,36 131,34',
+  '95,5 106,-6 115,-8 120,-9 125,-8 131,-3 141,-3 150,-6 141,-9 120,-5 110,-1 100,-1',
+  '44,-25 47,-25 50,-15 49,-12 44,-17', '166,-46 172,-41 175,-37 178,-38 174,-42 168,-47', '-10,52 -6,55 -6,52'];
+ const ROSE = (() => {
+  const cx = 46, cy = 100, L = 16, S = 8.5, w = 3.2, f = v => v.toFixed(1);
+  const pt = (a, r, half) => { const c = Math.cos(a), sn = Math.sin(a), px = -sn, py = c;
+   const tip = [cx + r * c, cy + r * sn], side = [cx + w * px * (half ? 1 : -1), cy + w * py * (half ? 1 : -1)];
+   return `M${f(cx)} ${f(cy)}L${f(tip[0])} ${f(tip[1])}L${f(side[0])} ${f(side[1])}Z`; };
+  let dark = '', light = '';
+  for (let i = 0; i < 8; i++) { const a = -Math.PI / 2 + i * Math.PI / 4, r = i % 2 ? S : L; dark += pt(a, r, true); light += pt(a, r, false); }
+  return `<g class="rose" aria-hidden="true"><circle class="rring" cx="${cx}" cy="${cy}" r="${L - 3}"/><circle class="rring" cx="${cx}" cy="${cy}" r="${L - 4.4}"/><path class="rlight" d="${light}"/><path class="rdark" d="${dark}"/><circle class="rdark" cx="${cx}" cy="${cy}" r="1"/><text class="rn" x="${cx}" y="${f(cy - L - 1.6)}">N</text></g>`;
+ })();
+ const P = (lon, lat) => [(+lon + 180).toFixed(1), (80 - lat).toFixed(1)];
+ /* where the map hangs on the stage, and its frame */
+ const MX = 170, MY = 150, MS = 380 / 360, MW = 380, MH = 140 * MS, F = 10;
+ const neat = Array.from({length: 36}, (_, i) => `<rect class="mBar${i % 2 ? ' alt' : ''}" x="${i * 10}" y="0" width="10" height="1.6"/><rect class="mBar${i % 2 ? '' : ' alt'}" x="${i * 10}" y="138.4" width="10" height="1.6"/>`).join('')
+  + Array.from({length: 14}, (_, i) => `<rect class="mBar${i % 2 ? ' alt' : ''}" x="0" y="${i * 10}" width="1.6" height="10"/><rect class="mBar${i % 2 ? '' : ' alt'}" x="358.4" y="${i * 10}" width="1.6" height="10"/>`).join('');
+ $('wallMap').innerHTML =
+  /* the cord up to a picture-rail hook, and the frame's soft shadow, away from the window */
+  `<path class="mCord" d="M${MX + 40} ${MY - F + 2}L${MX + MW / 2} ${MY - 78}L${MX + MW - 40} ${MY - F + 2}"/><circle class="mHook" cx="${MX + MW / 2}" cy="${MY - 79}" r="3"/>`
+  + `<rect x="${MX - F - 7}" y="${MY - F + 7}" width="${MW + 2 * F}" height="${MH + 2 * F}" fill="#000" opacity=".5" filter="url(#blur4)"/>`
+  + `<rect class="mFrame" x="${MX - F}" y="${MY - F}" width="${MW + 2 * F}" height="${MH + 2 * F}" rx="1.5"/>`
+  + `<rect class="mFrameHi" x="${MX - F + 1}" y="${MY - F + 1}" width="${MW + 2 * F - 2}" height="${MH + 2 * F - 2}" rx="1"/>`
+  + `<rect class="mBead" x="${MX - 2.4}" y="${MY - 2.4}" width="${MW + 4.8}" height="${MH + 4.8}"/>`
+  + `<g transform="translate(${MX} ${MY}) scale(${MS.toFixed(5)})"><defs><clipPath id="mClip"><rect width="360" height="140"/></clipPath>`
+  + `<linearGradient id="mSea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e8d6aa"/><stop offset="1" stop-color="#d2b986"/></linearGradient>`
+  + `<radialGradient id="mAge" cx=".5" cy=".5" r=".72"><stop offset=".55" stop-color="#6b4a1c" stop-opacity="0"/><stop offset="1" stop-color="#6b4a1c" stop-opacity=".45"/></radialGradient>`
+  + `<linearGradient id="mShipEnv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6efdc"/><stop offset=".55" stop-color="#d3c6a6"/><stop offset="1" stop-color="#9a8a68"/></linearGradient><linearGradient id="mBalEnv" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7a1a10"/><stop offset=".4" stop-color="#d8442c"/><stop offset="1" stop-color="#6a140c"/></linearGradient><filter id="mNightBlur" x="-5%" y="-30%" width="110%" height="160%"><feGaussianBlur stdDeviation="2.6"/></filter></defs>`
+  + `<g clip-path="url(#mClip)"><rect class="mSea" width="360" height="140"/>`
+  + [30,60,90,120,150,180,210,240,270,300,330].map(x => `<line class="mGrat" x1="${x}" y1="0" x2="${x}" y2="140"/>`).join('')
+  + [20,50,80,110].map(y => `<line class="mGrat" x1="0" y1="${y}" x2="360" y2="${y}"/>`).join('')
+  + LAND.map(l => `<polygon class="mLand" points="${l.split(' ').map(pt => P(...pt.split(',')).join(',')).join(' ')}"/>`).join('')
+  + `<path id="mNight" class="mNight" filter="url(#mNightBlur)"/>` + ROSE + `<g id="mLore"><text class="dragons" x="186" y="131.5" transform="rotate(-4 186 131.5)">Here there be dragons</text><g class="serpent"><defs><clipPath id="mSeaClip"><rect x="228" y="100" width="72" height="31.5"/></clipPath></defs><path class="swater" d="M233 131.3q1.5-.8 3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0t3 0M240 133.4q1.5-.6 3 0t3 0t3 0M262 133.6q1.5-.6 3 0t3 0t3 0t3 0M280 133.3q1.5-.6 3 0t3 0"/><g clip-path="url(#mSeaClip)"><g class="srise" id="mSrise"><path class="sbody" d="M247.8 131C247 127 246 124 244.5 121.2L243.5 119.8C242 119.2 239.5 119.6 237.5 120.6L236.8 121.4L239.4 121.6L237.4 122.6C239.5 122.9 241.4 123 242.6 123.4C243.6 126 244.4 128.5 245 131ZM251 131C252 122.5 261 122.5 262 131L259.8 131C259 125.5 254 125.5 253.2 131ZM265.5 131C266.5 124.5 273.5 124.5 274.5 131L272.6 131C272 127 268 127 267.4 131ZM278 131C279 127 282 125 284.5 125.8C286 126.3 285.5 128 284 127.6C282.6 127.2 281 128.5 280.2 131ZM284.5 125.8L287.6 123.6L286.5 126.7L288.2 127.7L285.4 127.4Z"/><path class="screst" d="M244.4 121.6L246.6 121.4L245.4 123.2L247.3 123.4L245.9 125L247.6 125.6L246.3 127M254 124.2L255 121.9L256.2 123.7L257.4 121.8L258.4 124.1M268.4 126.1L269.4 124.2L270.4 125.8L271.6 124.3L272.4 126.2"/><path class="shatch" d="M245.6 129.6l1.2-.4M245.1 127.6l1.1-.4M244.3 125.4l1-.4M253.6 129.4l1-.8M260 129.4l-1-.8M267.8 129.6l.9-.7M272.3 129.6l-.9-.7"/><circle class="seye" cx="241.4" cy="120.7" r=".38"/></g></g><g id="mSrip"><ellipse class="srip" cx="243.5" cy="131.3" rx="4.2" ry=".9"/><ellipse class="srip" cx="256.5" cy="131.3" rx="4.2" ry=".9"/><ellipse class="srip" cx="270" cy="131.3" rx="4.2" ry=".9"/><ellipse class="srip" cx="281.5" cy="131.3" rx="4.2" ry=".9"/><ellipse class="srip" cx="249" cy="131.3" rx="4.2" ry=".9"/><ellipse class="srip" cx="276" cy="131.3" rx="4.2" ry=".9"/></g></g></g>`
+  + `<g id="mLamps"></g><rect width="360" height="140" fill="url(#mAge)"/>` + neat + `</g></g>`
+  /* glass over the map: one faint diagonal sheen */
+  + `<path class="mGlass" d="M${MX + 30} ${MY}L${MX + 120} ${MY}L${MX + 40} ${MY + MH}L${MX - 50} ${MY + MH}Z" clip-path="url(#mGlassClip)"/><clipPath id="mGlassClip"><rect x="${MX}" y="${MY}" width="${MW}" height="${MH}"/></clipPath>`;
+ window.wallMap = () => {
+  const R = Math.PI / 180, now = new Date(), doy = (now - Date.UTC(now.getUTCFullYear(), 0, 0)) / 864e5;
+  let dec = -23.44 * Math.cos(2 * Math.PI * (doy + 10) / 365); if (Math.abs(dec) < .3) dec = dec < 0 ? -.3 : .3;
+  const sunLon = -15 * (now.getUTCHours() + now.getUTCMinutes() / 60 - 12), td = Math.tan(dec * R);
+  let d = '';
+  for (let lon = -182; lon <= 182; lon += 2) { const lat = Math.atan(-Math.cos((lon - sunLon) * R) / td) / R; d += (d ? 'L' : 'M') + (lon + 180).toFixed(1) + ' ' + (80 - lat).toFixed(1); }
+  $('mNight').setAttribute('d', d + (dec < 0 ? 'L362 -12L-2 -12Z' : 'L362 152L-2 152Z'));
+  const dark = (lat, lon) => Math.sin(lat * R) * Math.sin(dec * R) + Math.cos(lat * R) * Math.cos(dec * R) * Math.cos((lon - sunLon) * R) < -.02;
+  /* one lamp per station in the log: at its state for the US, else its country (or a country written in the city box) */
+  const spots = {}; let h = '';
+  (typeof stations !== 'undefined' ? stations : []).forEach(st => {
+   if (st.struck) return;
+   const us = st.state && USST[key(st.state)], c = us || place(st.country) || place(st.city) || place(st.state); if (!c) return;
+   const k = c.lat + ',' + c.lon, n = spots[k] = (spots[k] || 0) + 1, a = n * 2.4, r = n > 1 ? 1.6 * Math.sqrt(n - 1) : 0;
+   const [x0, y0] = P(c.lon, c.lat), x = (+x0 + r * Math.cos(a)).toFixed(1), y = (+y0 + r * Math.sin(a)).toFixed(1);
+   const tuned = typeof current !== 'undefined' && current && current.url === st.url;
+   h += `<circle class="mLamp${dark(c.lat, c.lon) ? ' lit' : ''}${tuned ? ' tuned' : ''}" cx="${x}" cy="${y}" r="${tuned ? 1.6 : 1.1}" style="animation-delay:-${(Math.random() * 3).toFixed(2)}s"/>`; });
+  $('mLamps').innerHTML = h;
+  $('mLore').classList.toggle('dusk', dark(-50, 20));
+ };
+ setInterval(() => wallMap(), 60000);
+ /* the clockwork of the map: on the quarter hour a dirigible crosses the map; on the hour the sea serpent comes up in the
+    southern ocean and stays up for half a minute; at seven and a half minutes past the hour and past the half hour a striped hot air balloon goes
+    up from a station's home and pops against the top of the frame. Never in E-ink, never with reduced motion asked for */
+ const ribs = [-11, -5, 1, 7, 12].map(x => { const h = (5.5 * Math.sqrt(1 - (x / 17) ** 2)).toFixed(2); return `<path class="gore" d="M${x} -${h}V${h}"/>`; }).join('');
+ const MAPG = $('mLamps').parentNode;
+ MAPG.insertAdjacentHTML('beforeend', `<g id="mShip"><g class="body">
+   <path class="fin" d="M-13 -3.2L-20 -7.6L-19 -2.4Z"/><path class="fin" d="M-13 3.2L-20 7.6L-19 2.4Z"/>
+   <path class="rig" d="M-8 4.6L-5.5 7.6M8 4.6L5.5 7.6M-2 5.4L-3 7.6M2 5.4L3 7.6"/>
+   <ellipse class="env" cx="0" cy="0" rx="17" ry="5.5"/>${ribs}<path class="gore" d="M-16.4 -1.6Q0 -3.4 16.4 -1.6M-16.4 1.6Q0 3.4 16.4 1.6"/>
+   <circle class="brass" cx="16.6" cy="0" r="1.1"/>
+   <rect class="gond" x="-6" y="7.4" width="12" height="3.2" rx="1"/><circle class="win" cx="-2.5" cy="9" r=".55"/><circle class="win" cx="0" cy="9" r=".55"/><circle class="win" cx="2.5" cy="9" r=".55"/>
+   <path class="rig" d="M-16.8 0H-21.4"/><g transform="translate(-21.6 0)"><g class="blade"><path class="brass" d="M0 0C-.9 -1.6 -.8 -4.6 0 -5.4C.8 -4.6 .9 -1.6 0 0ZM0 0C-.9 1.6 -.8 4.6 0 5.4C.8 4.6 .9 1.6 0 0Z"/></g></g><circle class="brass" cx="-21.6" cy="0" r=".9"/>
+  </g></g>
+  <g id="mBalloon"><g class="bwhole">
+   <path class="brope" d="M-1.2 2.9L-.75 5.2M1.2 2.9L.75 5.2M0 3.3V5.2"/><rect class="bbask" x="-.85" y="5.1" width="1.7" height="1.25" rx=".25"/>
+   <g class="bup"><path class="benv" d="M0 -4.2C3.1 -4.2 3.6 -1.4 2.5 .9L1.1 3.2H-1.1L-2.5 .9C-3.6 -1.4 -3.1 -4.2 0 -4.2Z"/>
+   <path class="bstripe" d="M-.55 -4.15C-.95 -2.4 -.85 1 -.42 3.2H.42C.85 1 .95 -2.4 .55 -4.15Q0 -4.22 -.55 -4.15Z"/>
+   <path class="bstripe" d="M-2.15 -3.2C-2.9 -1.6 -2.6 .6 -1.6 2.6L-1.25 3.05C-1.7 1 -1.85 -1.4 -1.45 -3.75Q-1.85 -3.5 -2.15 -3.2ZM2.15 -3.2C2.9 -1.6 2.6 .6 1.6 2.6L1.25 3.05C1.7 1 1.85 -1.4 1.45 -3.75Q1.85 -3.5 2.15 -3.2Z"/></g></g>
+   <circle class="bpop" r="1"/>${'<circle class="bsmoke" r="1"/>'.repeat(5)}${'<path class="bscrap" d="M0 -.7L.7 .5L-.6 .45Z"/>'.repeat(6)}</g>`);
+ const quiet = () => document.hidden || isEink() || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+ const serpent = up => { const g = $('mSrise'); if (!g) return; g.classList.toggle('up', up);
+  [...document.querySelectorAll('#mSrip .srip')].forEach((e, i) => { if (!e.animate) return;
+   const d = up ? 260 + i * 170 : 380 + (i % 3) * 90, n = up ? 1 : 2;
+   for (let j = 0; j < n; j++) e.animate([{opacity: 0, transform: 'scale(.15)'}, {opacity: .85, transform: 'scale(.45)', offset: .2}, {opacity: 0, transform: 'scale(1.35)'}],
+    {duration: up ? 1500 : 1100, delay: d + j * 330, easing: 'ease-out', fill: 'both'}); }); };
+ let surfaced = 0;
+ window.wallSerpent = () => { if (surfaced || quiet()) return; serpent(true); surfaced = setTimeout(() => { serpent(false); surfaced = 0; }, 30000); };
+ const ship = $('mShip'), sbody = ship.querySelector('.body'), blade = ship.querySelector('.blade');
+ let flying = false, aloft = false;
+ window.wallShip = () => {
+  if (flying || quiet()) return; flying = true;
+  const dir = Math.random() < .5 ? 1 : -1, y0 = 24 + Math.random() * 40, T = 18000, t0 = performance.now();
+  sbody.setAttribute('transform', `scale(${dir * .85} .85)`); ship.classList.add('fly');
+  const step = now => {
+   const p = (now - t0) / T, t = (now - t0) / 1000;
+   if (p >= 1 || isEink()) { ship.classList.remove('fly'); flying = false; return; }
+   const x = dir > 0 ? -30 + p * 420 : 390 - p * 420, y = y0 + 1.3 * Math.sin(t * .45), r = .9 * Math.cos(t * .45) * dir;
+   ship.setAttribute('transform', `translate(${x.toFixed(2)} ${y.toFixed(2)}) rotate(${r.toFixed(2)})`);
+   blade.setAttribute('transform', `scale(1 ${Math.cos(t * 32).toFixed(3)})`);
+   requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+ };
+ const bal = $('mBalloon'), bwhole = bal.querySelector('.bwhole'), bup = bal.querySelector('.bup'), bpop = bal.querySelector('.bpop'),
+  scraps = [...bal.querySelectorAll('.bscrap')], smokes = [...bal.querySelectorAll('.bsmoke')];
+ window.wallBalloon = () => {
+  if (aloft || flying || quiet()) return; aloft = true;
+  /* it goes up from the home of one of the stations in the log (or from open country when the log is empty) */
+  const homes = [...document.querySelectorAll('#mLamps .mLamp')].map(c => [+c.getAttribute('cx'), +c.getAttribute('cy')]).filter(([x, y]) => x > 12 && x < 348 && y > 30);
+  const [bx, by] = homes.length ? homes[Math.floor(Math.random() * homes.length)] : [100 + Math.random() * 160, 60 + Math.random() * 40];
+  const top = 8.2, dist = by - top, R = Math.max(2.2, dist / 22), POP = .35, F = Math.sqrt(2 * (152 - top) / 70) + .15, t0 = performance.now();
+  const bits = scraps.map((e, i) => ({e, vx: (i % 2 ? 1 : -1) * (4 + Math.random() * 6), vy: Math.random() * 3, spin: (Math.random() - .5) * 900}));
+  const puffsOut = smokes.map((e, i) => { const a = -Math.PI / 2 + (i - 2) * .7; return {e, dx: Math.cos(a) * 4.5, dy: Math.sin(a) * 3.2 - 1.5}; });
+  bwhole.removeAttribute('transform'); bup.style.opacity = 1; bpop.style.opacity = 0; scraps.forEach(e => e.style.opacity = 0); smokes.forEach(e => e.style.opacity = 0); bal.classList.add('fly');
+  const step = now => {
+   const t = (now - t0) / 1000;
+   if (isEink()) { bal.classList.remove('fly'); aloft = false; return; }
+   if (t < R) { const q = t / R, y = by - dist * (q * q * (2.2 - 1.2 * q)), sway = .7 * Math.sin(t * 2.4);
+    bal.setAttribute('transform', `translate(${(bx + sway).toFixed(2)} ${y.toFixed(2)})`); }
+   else { const u = t - R;
+    bal.setAttribute('transform', `translate(${bx.toFixed(2)} ${top.toFixed(2)})`); bup.style.opacity = 0;
+    const a = Math.min(1, u / POP); bpop.setAttribute('r', (1 + a * 5).toFixed(2)); bpop.style.opacity = u < POP ? (.85 * (1 - a)).toFixed(2) : 0;
+    puffsOut.forEach((p, i) => { const v = Math.min(1, u / .8); p.e.setAttribute('cx', (p.dx * v).toFixed(2)); p.e.setAttribute('cy', (p.dy * v - v * 2).toFixed(2)); p.e.setAttribute('r', (.8 + v * (2.2 + i % 2)).toFixed(2)); p.e.style.opacity = u < .8 ? (.8 * (1 - v)).toFixed(2) : 0; });
+    bits.forEach(b => { const x = b.vx * u, y = b.vy * u + .5 * 45 * u * u; b.e.setAttribute('transform', `translate(${x.toFixed(2)} ${y.toFixed(2)}) rotate(${(b.spin * u).toFixed(1)})`); b.e.style.opacity = .95; });
+    bwhole.setAttribute('transform', `translate(0 ${(.5 * 70 * u * u).toFixed(2)}) rotate(${Math.min(25, u * 40).toFixed(1)} 0 5.5)`);
+    if (u >= POP + F) { bal.classList.remove('fly'); aloft = false; return; } }
+   requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+ };
+ /* by the listener's own clock: the dirigible on :00 :15 :30 :45, the serpent on the hour, the balloon at :07:30 and :37:30,
+    so the dirigible and the balloon never meet */
+ let lastBeat = '';
+ setInterval(() => { const d = new Date(), m = d.getMinutes(), s = d.getSeconds(), beat = d.getHours() + ':' + m;
+  if (s > 2 || beat === lastBeat) return;
+  if (m % 15 === 0) { lastBeat = beat; wallShip(); if (m === 0) setTimeout(wallSerpent, 4000); }
+  else if (m % 30 === 7) { lastBeat = beat; setTimeout(wallBalloon, 30000); } }, 1000);
+}
+
+moon(); clock(); drawDial(); wallMap(); setVolUI(); pilotLight(); rotor('pwr').style.transform = 'rotate(-50deg)'; light(); bar(); update(false);
 if (document.fonts) document.fonts.ready.then(() => { programme(); placeGlow(); });
 requestAnimationFrame(frame);
 setTimeout(placeGlow, 400); setTimeout(bakeGrain, 60);
