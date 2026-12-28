@@ -21,7 +21,7 @@ The clock on the wall keeps your own time.
 - **Volume:** turn the right knob.
 - **Scroll wheel:** rest the pointer over the Tuning or Volume knob and turn your mouse's scroll wheel or your trackball's ring to turn it.
 - **Station log:** tap the green ledger on the left of the top. Tap an entry to tune to it, strike one out with the x, or pen a new entry with its stream address and its home.
-- **Optics:** the small engraved brass plate under the programme window picks the view. Desktop and Tablet show the whole room (Tablet sits closer, with larger knobs to touch). E-ink is still black and white for e-paper readers: no glow, no rain, and the lamp warms in three steps. The set picks one from your screen and remembers your choice.
+- **Optics:** the small engraved brass plate under the programme window picks the view. Desktop and Tablet show the whole room (Tablet sits closer, with larger knobs to touch). E-ink is still black and white for e-paper readers: no glow, no rain, and the lamp warms in three steps. Choose for me starts in Tablet (or E-ink on an e-paper screen); pick Desktop for the larger room on a big monitor. The set remembers your choice. Under Picture, Noir turns the whole room black and white, glow and rain and all, in any view.
 
 The wallpaper is an original late-twenties Art Deco pattern drawn in code.
 

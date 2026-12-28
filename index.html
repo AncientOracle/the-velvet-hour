@@ -139,6 +139,8 @@ body.eink #hint{background:#fff;color:#000;border-color:#000;outline-color:#000;
 body.eink #shade,body.eink .beams,body.eink #glow,body.eink #glow2,body.eink #window,body.eink #smoke,body.eink #hS,body.eink .burl{display:none}
 body.eink .drop,body.eink .wisp,body.eink .ember{animation:none}
 body.eink #stage{filter:grayscale(1) contrast(1.35)}
+/* Noir: the whole room in black and white, glow, rain and all, like an old picture; any view can wear it */
+body.noir > :not(script):not(#defsvg){filter:grayscale(1) contrast(1.08)}
 body.eink .woodbase{fill:#cfcfcf}
 body.eink #wall::after{display:none}
 body.eink #floor{background:#fff;border-top-color:#000;box-shadow:none}
@@ -598,6 +600,9 @@ body.eink #progIris{display:none}
   <button type="button" data-view="desktop">Desktop</button>
   <button type="button" data-view="tablet">Tablet</button>
   <button type="button" data-view="eink">E-ink</button>
+  <p>Picture</p>
+  <button type="button" data-noir="0">Colour</button>
+  <button type="button" data-noir="1">Noir (black and white)</button>
   <p>Wallpaper (pick one)</p>
   <button type="button" data-wp="arches">Copper arches on black</button>
   <button type="button" data-wp="scallops">Gold fans on green</button>
@@ -625,7 +630,7 @@ body.eink #progIris{display:none}
     </g>
    </svg>
    <h2>Pen a new entry</h2>
-   <form id="pen" autocomplete="off">
+   <form id="penForm" autocomplete="off">
     <p class="lbl">Station</p><input id="fName" maxlength="60">
     <p class="lbl">Stream address (https)</p><input id="fUrl" inputmode="url" maxlength="300">
     <p class="lbl">City (if known)</p><input id="fCity" maxlength="40">
@@ -677,7 +682,7 @@ const SEED = [
 ].map((s, i, all) => ({kc: Math.round(560 + i * (1010 / (all.length - 1))), entered: '1926-10-01', ...s}));   /* spread evenly across the band, however many there are; built-ins share the set's own date */
 SEED.forEach(s => { if (!s.country) console.error('Station without a home:', s.name); });
 
-const K = {view:'velvethour.view', wp:'velvethour.wallpaper', state:'velvethour.state', added:'velvethour.added', struck:'velvethour.struck'};
+const K = {noir:'velvethour.noir', view:'velvethour.view', wp:'velvethour.wallpaper', state:'velvethour.state', added:'velvethour.added', struck:'velvethour.struck'};
 const store = {
  get(k, d){ try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch(e){ return d; } },
  set(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} }
@@ -710,7 +715,9 @@ let STG = null, headDy = 0, shadeNow = .42, lastGlass = 0;                      
 let view = 'desktop', shape = 'desktop';
 const isEink = () => document.body.classList.contains('eink');
 function shapeFor(){ const w = innerWidth, h = innerHeight; if (w < h || w < 760 || h < 430) return 'tablet'; return matchMedia('(pointer: coarse)').matches ? 'tablet' : 'desktop'; }
-function autoView(){ return matchMedia('(monochrome)').matches || matchMedia('(update: slow)').matches ? 'eink' : shapeFor(); }
+/* Choose for me starts in Tablet (his call), so a tablet is right from the first look; Desktop is one tap away. An e-paper screen gets E-ink */
+function autoView(){ return matchMedia('(monochrome)').matches || matchMedia('(update: slow)').matches ? 'eink' : 'tablet'; }
+function noir(){ const on = !!store.get(K.noir, false); document.body.classList.toggle('noir', on); document.querySelectorAll('#opMenu [data-noir]').forEach(b => b.setAttribute('aria-pressed', (b.dataset.noir === '1') === on)); }
 function applyView(){
  let pick = store.get(K.view, 'auto'); if (!['auto', 'desktop', 'tablet', 'eink'].includes(pick)) { pick = 'auto'; store.set(K.view, pick); }
  view = pick === 'auto' ? autoView() : pick;
@@ -718,6 +725,7 @@ function applyView(){
  document.body.classList.toggle('eink', view === 'eink');
  ['wood', 'fx'].forEach(id => $(id).setAttribute('viewBox', VB[shape].join(' ')));
  document.querySelectorAll('#opMenu [data-view]').forEach(b => b.setAttribute('aria-pressed', b.dataset.view === pick));
+ noir();
  const NAMES = {desktop: 'Desktop', tablet: 'Tablet', eink: 'E-ink'};
  $('hintDev').textContent = Math.min(screen.width, screen.height) < 600 ? 'Turn your phone sideways.' : 'Turn your tablet sideways.';
  document.querySelector('#opMenu [data-view=auto]').textContent = `Choose for me (${NAMES[autoView()]})`;
@@ -848,7 +856,8 @@ const opMenu = open => { $('opMenu').hidden = !open; $('opPlate').setAttribute('
 $('opPlate').addEventListener('click', () => opMenu($('opMenu').hidden));
 $('opPlate').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); opMenu($('opMenu').hidden); } });
 $('opMenu').addEventListener('click', e => {
- const v = e.target.closest('[data-view]'), w = e.target.closest('[data-wp]');
+ const v = e.target.closest('[data-view]'), w = e.target.closest('[data-wp]'), nb = e.target.closest('[data-noir]');
+ if (nb) { store.set(K.noir, nb.dataset.noir === '1'); noir(); }
  if (v) { store.set(K.view, v.dataset.view); opMenu(false); applyView(); }
  if (w) { store.set(K.wp, w.dataset.wp); wallpaper(); document.querySelectorAll('#opMenu [data-wp]').forEach(b => b.setAttribute('aria-pressed', b === w)); }
 });
@@ -1362,7 +1371,7 @@ function freeKc(){
  for (let i = 1; i < ks.length; i++) if (ks[i] - ks[i - 1] > best[0]) best = [ks[i] - ks[i - 1], Math.round((ks[i] + ks[i - 1]) / 20) * 10];
  return best[1];
 }
-$('pen').addEventListener('submit', e => {
+$('penForm').addEventListener('submit', e => {   /* the form has its own id: the fountain pen on the console is #pen */
  e.preventDefault();
  const name = $('fName').value.trim(), url = $('fUrl').value.trim(), city = $('fCity').value.trim(), place = $('fHome').value.trim();
  const msg = t => $('penMsg').textContent = t;
@@ -1373,7 +1382,7 @@ $('pen').addEventListener('submit', e => {
  const US = ['alabama','alaska','arizona','arkansas','california','colorado','connecticut','delaware','florida','georgia','hawaii','idaho','illinois','indiana','iowa','kansas','kentucky','louisiana','maine','maryland','massachusetts','michigan','minnesota','mississippi','missouri','montana','nebraska','nevada','new hampshire','new jersey','new mexico','new york','north carolina','north dakota','ohio','oklahoma','oregon','pennsylvania','rhode island','south carolina','south dakota','tennessee','texas','utah','vermont','virginia','washington','west virginia','wisconsin','wyoming'];
  const isUS = US.includes(place.toLowerCase());
  const d = new Date(), entered = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
- const st = {name, short: name.replace(/^the\s+/i, '').split(/\s+/)[0].slice(0, 9), url, city, state: isUS ? place : '', country: isUS ? 'United States' : place, genre: 'Entered by hand', kc: freeKc(), entered};
+ const st = {name, short: (name.split(/\s+/).find(w => !/^(the|radio|fm|am|station)$/i.test(w)) || name).slice(0, 9),   /* 'Radio Twente Gold' shows as Twente on the dial */ url, city, state: isUS ? place : '', country: isUS ? 'United States' : place, genre: 'Entered by hand', kc: freeKc(), entered};
  const added = store.get(K.added, []); added.push(st); store.set(K.added, added);
  loadStations(); drawDial(); drawRows(); e.target.reset(); msg(`Entered at ${st.kc} kc.`);
 });
