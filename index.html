@@ -22,6 +22,10 @@ body{-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:trans
 #glow,#glow2{position:absolute;width:1400px;height:1400px;margin:-700px 0 0 -700px;border-radius:50%;pointer-events:none;opacity:0;
  background:radial-gradient(circle,rgba(255,236,200,.42),rgba(255,190,110,.16) 30%,rgba(255,170,80,0) 62%)}
 #glow2{mix-blend-mode:screen;z-index:4}
+/* the clock's silent chime: a ring of warm light round the clock, laid over the shade and the blinds' stripes so that each stroke
+   washes them out; the face itself stays clear */
+#chime{position:fixed;left:0;top:0;border-radius:50%;pointer-events:none;z-index:6;mix-blend-mode:screen;opacity:0;
+ background:radial-gradient(circle,rgba(255,205,120,0) 0 36%,rgba(255,222,150,.95) 43%,rgba(255,176,70,.7) 55%,rgba(255,140,30,.28) 70%,rgba(255,130,20,0) 86%)}
 #floor{position:absolute;left:0;right:0;bottom:0;top:80%;border-top:16px solid #0c0605;box-shadow:0 -3px 0 #2a1a12 inset;
  background:linear-gradient(180deg,rgba(0,0,0,.45),rgba(0,0,0,.1) 40%,rgba(0,0,0,.6)),repeating-linear-gradient(90deg,#140a06 0 2px,#2b1a10 2px 150px,#24150c 150px 152px,#2f1d12 152px 300px)}
 #window{position:absolute;inset:0;pointer-events:none;
@@ -163,7 +167,7 @@ body.eink #hint{background:#fff;color:#000;border-color:#000;outline-color:#000;
 body.eink #wallMap #mShip,body.eink #wallMap #mBalloon{display:none}
 body.eink #wallMap .mLamp.lit{animation:none;filter:none;fill:#fff;stroke:#000;stroke-width:.5}body.eink #wallMap .srip{display:none}body.eink #wallMap .mNight{opacity:.15}
 /* E-ink: no glow, no rain, no motion, high-contrast greys */
-body.eink #shade,body.eink .beams,body.eink #glow,body.eink #glow2,body.eink #window,body.eink #smoke,body.eink #hS,body.eink .burl{display:none}
+body.eink #chime,body.eink #shade,body.eink .beams,body.eink #glow,body.eink #glow2,body.eink #window,body.eink #smoke,body.eink #hS,body.eink .burl{display:none}
 body.eink .drop,body.eink .wisp,body.eink .ember{animation:none}
 body.eink #stage{filter:grayscale(1) contrast(1.35)}
 /* Noir: the whole room in black and white, glow, rain and all, like an old picture; any view can wear it */
@@ -225,8 +229,7 @@ body.eink #progIris{display:none}
    <feColorMatrix in="t" type="matrix" values="0.7 0 0 0 0.14  0.4 0 0 0 0.07  0.16 0 0 0 0.03  0 0 0 0 1"/>
   </filter>
   <filter id="blur2" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2"/></filter>
-  <radialGradient id="chimeGrad"><stop offset=".5" stop-color="#ffd27a" stop-opacity="1"/><stop offset=".64" stop-color="#ffb347" stop-opacity=".9"/><stop offset=".82" stop-color="#ff9a2a" stop-opacity=".4"/><stop offset="1" stop-color="#ff8a1a" stop-opacity="0"/></radialGradient>
-  <filter id="blur4" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="4"/></filter>
+    <filter id="blur4" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="4"/></filter>
   <filter id="soft10" x="-20%" y="-200%" width="140%" height="500%"><feGaussianBlur stdDeviation="10"/></filter>
   <filter id="etchGlow" x="-30%" y="-60%" width="160%" height="220%"><feGaussianBlur in="SourceAlpha" stdDeviation="2.2" result="a"/><feFlood flood-color="#ffb43a" flood-opacity=".85"/><feComposite in2="a" operator="in" result="g"/><feMerge><feMergeNode in="g"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
   <linearGradient id="etchGold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e8b84a"/><stop offset=".55" stop-color="#b8801c"/><stop offset="1" stop-color="#8a5a10"/></linearGradient>
@@ -625,6 +628,7 @@ body.eink #progIris{display:none}
 <div id="shade"></div>
 <div id="glow2"></div>
 <div id="blinds" class="beams"></div>
+<div id="chime"></div>
 <div id="hint"><b>THE VELVET HOUR</b>Built for landscape. <span id="hintDev">Turn your tablet sideways.</span></div>
 <div id="optics">
  <div id="opMenu" hidden role="dialog" aria-label="Optics">
@@ -772,6 +776,9 @@ function layout(){
  $('floor').style.top = (oy + (872 - y0) * sc) + 'px';
  STG = {ox, oy, sc, x0, y0};
  placeGlow(); glassLight();
+ /* the chime's ring sits on the clock wherever the view puts it: 2.3 times the face's gilt rim across */
+ const cr = 230 * sc, c = $('chime').style; c.width = c.height = 2 * cr + 'px';
+ c.left = (ox + (CLOCK_AT[0] - x0) * sc - cr) + 'px'; c.top = (oy + (CLOCK_AT[1] - y0) * sc - cr) + 'px';
 }
 /* the lamp's light on the wall follows the disc wherever the view puts it */
 function placeGlow(){
@@ -1429,7 +1436,7 @@ $('penForm').addEventListener('submit', e => {   /* the form has its own id: the
 /* ---------- the wall clock: the listener's own local time, with the real phase of the moon ---------- */
 const CK = CLOCK_AT;
 {
- const [cx, cy] = CK; let g = `<circle id="chimeGlow" cx="${cx}" cy="${cy}" r="168" fill="url(#chimeGrad)" opacity="0" style="mix-blend-mode:screen"/><circle cx="${cx - 6}" cy="${cy + 6}" r="100" fill="#000" opacity=".55" filter="url(#blur4)"/>`;   /* its close shadow falls away from the window, like the beams' */
+ const [cx, cy] = CK; let g = `<circle cx="${cx - 6}" cy="${cy + 6}" r="100" fill="#000" opacity=".55" filter="url(#blur4)"/>`;   /* its close shadow falls away from the window, like the beams' */
  for (let i = 0; i < 48; i++) {                                     /* the sunburst rim */
   const a = i * 7.5, long = i % 2 === 0, R = long ? 104 : 96, w = long ? 2.6 : 1.8;
   const [x1, y1] = pt(cx, cy, 79, a - w), [x2, y2] = pt(cx, cy, R, a), [x3, y3] = pt(cx, cy, 79, a + w);
@@ -1473,7 +1480,7 @@ const CK = CLOCK_AT;
 {
  let rung = '';
  window.chime = (n = ((new Date().getHours() + 11) % 12) + 1) => {
-  const el = $('chimeGlow'); if (!el || !el.animate || isEink()) return;
+  const el = $('chime'); if (!el || !el.animate || isEink()) return;
   const k = [{opacity: 0}]; for (let i = 0; i < n; i++) k.push({opacity: 1, offset: (i + .3) / n}, {opacity: 0, offset: (i + .85) / n}, {opacity: 0, offset: (i + 1) / n});
   el.animate(k, {duration: n * 1500, easing: 'ease-in-out'});
  };
