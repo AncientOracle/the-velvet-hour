@@ -225,7 +225,7 @@ body.eink #progIris{display:none}
    <feColorMatrix in="t" type="matrix" values="0.7 0 0 0 0.14  0.4 0 0 0 0.07  0.16 0 0 0 0.03  0 0 0 0 1"/>
   </filter>
   <filter id="blur2" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2"/></filter>
-  <radialGradient id="chimeGrad"><stop offset=".55" stop-color="#ffb347" stop-opacity=".95"/><stop offset=".8" stop-color="#ff9a2a" stop-opacity=".45"/><stop offset="1" stop-color="#ff8a1a" stop-opacity="0"/></radialGradient>
+  <radialGradient id="chimeGrad"><stop offset=".5" stop-color="#ffd27a" stop-opacity="1"/><stop offset=".64" stop-color="#ffb347" stop-opacity=".9"/><stop offset=".82" stop-color="#ff9a2a" stop-opacity=".4"/><stop offset="1" stop-color="#ff8a1a" stop-opacity="0"/></radialGradient>
   <filter id="blur4" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="4"/></filter>
   <filter id="soft10" x="-20%" y="-200%" width="140%" height="500%"><feGaussianBlur stdDeviation="10"/></filter>
   <filter id="etchGlow" x="-30%" y="-60%" width="160%" height="220%"><feGaussianBlur in="SourceAlpha" stdDeviation="2.2" result="a"/><feFlood flood-color="#ffb43a" flood-opacity=".85"/><feComposite in2="a" operator="in" result="g"/><feMerge><feMergeNode in="g"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
@@ -1429,7 +1429,7 @@ $('penForm').addEventListener('submit', e => {   /* the form has its own id: the
 /* ---------- the wall clock: the listener's own local time, with the real phase of the moon ---------- */
 const CK = CLOCK_AT;
 {
- const [cx, cy] = CK; let g = `<circle id="chimeGlow" cx="${cx}" cy="${cy}" r="124" fill="url(#chimeGrad)" opacity="0"/><circle cx="${cx - 6}" cy="${cy + 6}" r="100" fill="#000" opacity=".55" filter="url(#blur4)"/>`;   /* its close shadow falls away from the window, like the beams' */
+ const [cx, cy] = CK; let g = `<circle id="chimeGlow" cx="${cx}" cy="${cy}" r="168" fill="url(#chimeGrad)" opacity="0" style="mix-blend-mode:screen"/><circle cx="${cx - 6}" cy="${cy + 6}" r="100" fill="#000" opacity=".55" filter="url(#blur4)"/>`;   /* its close shadow falls away from the window, like the beams' */
  for (let i = 0; i < 48; i++) {                                     /* the sunburst rim */
   const a = i * 7.5, long = i % 2 === 0, R = long ? 104 : 96, w = long ? 2.6 : 1.8;
   const [x1, y1] = pt(cx, cy, 79, a - w), [x2, y2] = pt(cx, cy, R, a), [x3, y3] = pt(cx, cy, 79, a + w);
@@ -1474,10 +1474,12 @@ const CK = CLOCK_AT;
  let rung = '';
  window.chime = (n = ((new Date().getHours() + 11) % 12) + 1) => {
   const el = $('chimeGlow'); if (!el || !el.animate || isEink()) return;
-  const k = [{opacity: 0}]; for (let i = 0; i < n; i++) k.push({opacity: .85, offset: (i + .35) / n}, {opacity: .08, offset: (i + 1) / n});
-  k[k.length - 1].opacity = 0; el.animate(k, {duration: n * 1600, easing: 'ease-in-out'});
+  const k = [{opacity: 0}]; for (let i = 0; i < n; i++) k.push({opacity: 1, offset: (i + .3) / n}, {opacity: 0, offset: (i + .85) / n}, {opacity: 0, offset: (i + 1) / n});
+  el.animate(k, {duration: n * 1500, easing: 'ease-in-out'});
  };
- setInterval(() => { const d = new Date(), b = d.getHours() + ':' + d.getDate(); if (d.getMinutes() === 0 && d.getSeconds() < 3 && b !== rung) { rung = b; chime(); } }, 1000);
+ setInterval(() => { const d = new Date(), b = d.getHours() + ':' + d.getDate(); if (d.getMinutes() === 0 && b !== rung) { rung = b; chime(); } }, 1000);
+ /* #chime in the address rings the present hour a few seconds after the page opens, to see it without waiting */
+ if (location.hash === '#chime') setTimeout(() => chime(), 3000);
 }
 /* hand angles from the device clock: the hour hand creeps through the hour, the seconds hand sweeps */
 function handAngles(d){
@@ -1732,7 +1734,7 @@ applyView(); started = true;
     so the dirigible and the balloon never meet */
  let lastBeat = '';
  setInterval(() => { const d = new Date(), m = d.getMinutes(), s = d.getSeconds(), beat = d.getHours() + ':' + m;
-  if (s > 2 || beat === lastBeat) return;
+  if (beat === lastBeat) return;
   if (m % 15 === 0) { lastBeat = beat; wallShip(); if (m === 0) setTimeout(wallSerpent, 4000); }
   else if (m % 30 === 7) { lastBeat = beat; setTimeout(wallBalloon, 30000); } }, 1000);
 }
