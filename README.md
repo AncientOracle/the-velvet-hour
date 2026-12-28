@@ -14,9 +14,9 @@ One secret we will give away: switch the set off and the skyscraper under the la
 
 The clock on the wall keeps your own time, and on the hour it glows once for every stroke, without a sound.
 
-Beside it hangs an old map of the world in a plain black frame. Night slides across it through the day, and every station in your log has a little lamp at its home that lights when it is dark there. The station on the dial burns brightest. The map is only there to look at; nothing on it needs a click.
+Beside it hangs an old map of the world in a plain black frame. Night slides across it through the day, and every station in your log has a little lamp at its home that lights when it is dark there; a station you pen in gets its lamp at once. Brass arms slide along the rails to the station on the dial, a ruby marks it, and a plate on the frame names the country and its bearings. The map is only there to look at; nothing on it needs a click.
 
-In the programme window a strip of ticker tape shows what is playing, when the station sends the title.
+Along the foot of the programme window, between two little turning spools, runs what is playing, when the station sends the title.
 
 ## Use
 
