@@ -1478,8 +1478,8 @@ const CK = CLOCK_AT;
   el.animate(k, {duration: n * 1500, easing: 'ease-in-out'});
  };
  setInterval(() => { const d = new Date(), b = d.getHours() + ':' + d.getDate(); if (d.getMinutes() === 0 && b !== rung) { rung = b; chime(); } }, 1000);
- /* #chime in the address rings the present hour a few seconds after the page opens, to see it without waiting */
- if (location.hash === '#chime') setTimeout(() => chime(), 3000);
+ /* #chime in the address rings twelve a few seconds after the page opens, to see it without waiting */
+ if (location.hash === '#chime') setTimeout(() => chime(12), 3000);
 }
 /* hand angles from the device clock: the hour hand creeps through the hour, the seconds hand sweeps */
 function handAngles(d){
