@@ -144,8 +144,8 @@ body.eink #hint{background:#fff;color:#000;border-color:#000;outline-color:#000;
 #wallMap .mBar{fill:#2a1a08}#wallMap .mBar.alt{fill:#efe2bf}#wallMap .mGlass{fill:#fff;opacity:.05;pointer-events:none}
 #wallMap .mNight{fill:#16193a;opacity:.3;pointer-events:none}
 #wallMap .rose .rring{fill:none;stroke:#6e4f18;stroke-width:.4;stroke-opacity:.8}#wallMap .rose .rdark{fill:#6e4f18}#wallMap .rose .rlight{fill:#d9c48e;stroke:#6e4f18;stroke-width:.3}#wallMap .rose .rn{font:700 5px 'Cormorant SC',serif;fill:#6e4f18;text-anchor:middle}
-#wallMap .mLamp{fill:#7a5a2a;opacity:.4;transition:opacity 2s,fill 2s}
-#wallMap .mLamp.lit{fill:#ffd88a;opacity:1;filter:drop-shadow(0 0 1.3px #ffb347) drop-shadow(0 0 3px rgba(255,150,40,.85));animation:mFlicker 3.2s ease-in-out infinite}
+#wallMap .mLamp{fill:#4a2c10;stroke:#e8d6aa;stroke-width:.35;opacity:.9;transition:opacity 2s,fill 2s}
+#wallMap .mLamp.lit{fill:#ffd88a;stroke:none;opacity:1;filter:drop-shadow(0 0 1.3px #ffb347) drop-shadow(0 0 3px rgba(255,150,40,.85));animation:mFlicker 3.2s ease-in-out infinite}
 #wallMap .mLamp.tuned{fill:#ffefc0;stroke:#a62a26;stroke-width:.5;opacity:1}
 @keyframes mFlicker{0%,100%{opacity:1}40%{opacity:.8}55%{opacity:.95}72%{opacity:.76}}
 #wallMap .dragons{font:400 10.6px 'Parisienne',cursive;fill:#6b4420;opacity:.62;text-anchor:middle;letter-spacing:.1px;transition:fill 2s,opacity 2s,filter 2s}
@@ -1614,12 +1614,13 @@ applyView(); started = true;
  })();
  const P = (lon, lat) => [(+lon + 180).toFixed(1), (80 - lat).toFixed(1)];
  /* where the map hangs on the stage, and its frame */
- const MX = 170, MY = 150, MS = 380 / 360, MW = 380, MH = 140 * MS, F = 10;
+ /* centred on the clock's height (CLOCK_AT), frame about as tall as the clock's sunburst, so the two hang as a pair */
+ const MW = 440, MS = MW / 360, MH = 140 * MS, MX = 156, MY = CLOCK_AT[1] - MH / 2, F = 10;
  const neat = Array.from({length: 36}, (_, i) => `<rect class="mBar${i % 2 ? ' alt' : ''}" x="${i * 10}" y="0" width="10" height="1.6"/><rect class="mBar${i % 2 ? '' : ' alt'}" x="${i * 10}" y="138.4" width="10" height="1.6"/>`).join('')
   + Array.from({length: 14}, (_, i) => `<rect class="mBar${i % 2 ? ' alt' : ''}" x="0" y="${i * 10}" width="1.6" height="10"/><rect class="mBar${i % 2 ? '' : ' alt'}" x="358.4" y="${i * 10}" width="1.6" height="10"/>`).join('');
  $('wallMap').innerHTML =
   /* the cord up to a picture-rail hook, and the frame's soft shadow, away from the window */
-  `<path class="mCord" d="M${MX + 40} ${MY - F + 2}L${MX + MW / 2} ${MY - 78}L${MX + MW - 40} ${MY - F + 2}"/><circle class="mHook" cx="${MX + MW / 2}" cy="${MY - 79}" r="3"/>`
+  `<path class="mCord" d="M${MX + 40} ${MY - F + 2}L${MX + MW / 2} ${MY - 62}L${MX + MW - 40} ${MY - F + 2}"/><circle class="mHook" cx="${MX + MW / 2}" cy="${MY - 63}" r="3"/>`
   + `<rect x="${MX - F - 7}" y="${MY - F + 7}" width="${MW + 2 * F}" height="${MH + 2 * F}" fill="#000" opacity=".5" filter="url(#blur4)"/>`
   + `<rect class="mFrame" x="${MX - F}" y="${MY - F}" width="${MW + 2 * F}" height="${MH + 2 * F}" rx="1.5"/>`
   + `<rect class="mFrameHi" x="${MX - F + 1}" y="${MY - F + 1}" width="${MW + 2 * F - 2}" height="${MH + 2 * F - 2}" rx="1"/>`
@@ -1649,10 +1650,10 @@ applyView(); started = true;
   (typeof stations !== 'undefined' ? stations : []).forEach(st => {
    if (st.struck) return;
    const us = st.state && USST[key(st.state)], c = us || place(st.country) || place(st.city) || place(st.state); if (!c) return;
-   const k = c.lat + ',' + c.lon, n = spots[k] = (spots[k] || 0) + 1, a = n * 2.4, r = n > 1 ? 1.6 * Math.sqrt(n - 1) : 0;
+   const k = c.lat + ',' + c.lon, n = spots[k] = (spots[k] || 0) + 1, a = n * 2.4, r = n > 1 ? 2.3 * Math.sqrt(n - 1) : 0;
    const [x0, y0] = P(c.lon, c.lat), x = (+x0 + r * Math.cos(a)).toFixed(1), y = (+y0 + r * Math.sin(a)).toFixed(1);
    const tuned = typeof current !== 'undefined' && current && current.url === st.url;
-   h += `<circle class="mLamp${dark(c.lat, c.lon) ? ' lit' : ''}${tuned ? ' tuned' : ''}" cx="${x}" cy="${y}" r="${tuned ? 1.6 : 1.1}" style="animation-delay:-${(Math.random() * 3).toFixed(2)}s"/>`; });
+   h += `<circle class="mLamp${dark(c.lat, c.lon) ? ' lit' : ''}${tuned ? ' tuned' : ''}" cx="${x}" cy="${y}" r="${tuned ? 1.7 : 1.25}" style="animation-delay:-${(Math.random() * 3).toFixed(2)}s"/>`; });
   $('mLamps').innerHTML = h;
   $('mLore').classList.toggle('dusk', dark(-50, 20));
  };
